@@ -6,13 +6,11 @@ import com.hbm.items.ModItems;
 import com.hbm.potion.HbmPotion;
 
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.item.Item;
 import net.minecraft.potion.PotionEffect;
 
 public class VersatileConfig {
-	
-	public static Item getTransmutatorItem() {
-		if(GeneralConfig.enableLBSM && GeneralConfig.enableLBSMFullSchrab) return ModItems.ingot_schrabidium;
+
+	public static net.minecraft.item.Item getTransmutatorItem() {
 		return ModItems.ingot_schraranium;
 	}
 	

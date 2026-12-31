@@ -12,11 +12,11 @@ import com.hbm.inventory.material.Mats.MaterialStack;
 import com.hbm.items.ModItems;
 import com.hbm.items.machine.ItemICFPellet;
 import com.hbm.items.machine.ItemICFPellet.EnumICFFuel;
-import com.hbm.lib.Library;
 import com.hbm.tileentity.IFluidCopiable;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
-import com.hbm.util.fauxpointtwelve.DirPos;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 
 import api.hbm.fluidmk2.IFluidStandardReceiverMK2;
 import cpw.mods.fml.relauncher.Side;
@@ -40,6 +40,9 @@ public class TileEntityICFPress extends TileEntityMachineBase implements IFluidS
 		this.tanks[0] = new FluidTank(Fluids.DEUTERIUM, 16_000);
 		this.tanks[1] = new FluidTank(Fluids.TRITIUM, 16_000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -51,15 +54,11 @@ public class TileEntityICFPress extends TileEntityMachineBase implements IFluidS
 		
 		if(!worldObj.isRemote) {
 
+			this.setupFluidInPorts(getReceivingTanks(), PortDef.combine(getPorts()));
+			this.updatePortFIFO();
+
 			this.tanks[0].setType(6, slots);
 			this.tanks[1].setType(7, slots);
-			
-			if(worldObj.getTotalWorldTime() % 20 == 0) {
-                for(DirPos pos : getConPos()) {
-                    trySubscribe(tanks[0].getTankType(), worldObj, pos);
-                    trySubscribe(tanks[1].getTankType(), worldObj, pos);
-                }
-			}
 			
 			if(muon <= 0 && slots[2] != null && slots[2].getItem() == ModItems.particle_muon) {
 				
@@ -142,17 +141,6 @@ public class TileEntityICFPress extends TileEntityMachineBase implements IFluidS
 		tanks[0].deserialize(buf);
 		tanks[1].deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 
 	@Override
 	public boolean isItemValidForSlot(int slot, ItemStack stack) {

@@ -60,7 +60,7 @@ public abstract class EntityDroneBase extends Entity {
 
 	@Override
 	protected void entityInit() {
-		this.dataWatcher.addObject(10, new Byte((byte) 0));
+		this.dataWatcher.addObject(10, Byte.valueOf((byte) 0));
 	}
 
 	/**

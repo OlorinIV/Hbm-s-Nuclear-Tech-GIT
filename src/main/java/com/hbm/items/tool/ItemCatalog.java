@@ -1,10 +1,7 @@
 package com.hbm.items.tool;
 
-import java.util.List;
-
 import com.hbm.handler.BobmazonOfferFactory;
 import com.hbm.inventory.gui.GUIScreenBobmazon;
-import com.hbm.items.ModItems;
 import com.hbm.main.MainRegistry;
 import com.hbm.tileentity.IGUIProvider;
 
@@ -22,15 +19,6 @@ public class ItemCatalog extends Item implements IGUIProvider {
 	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
 		if(world.isRemote) player.openGui(MainRegistry.instance, 0, world, 0, 0, 0);
 		return stack;
-	}
-
-	@Override
-	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean bool) {
-		
-		if(this == ModItems.bobmazon_hidden) {
-			list.add("For a guide on how to obtain this, visit https://bit.ly/2TPgcqT");
-			list.add("No tricks this time, i promise.");
-		}
 	}
 
 	@Override

@@ -461,6 +461,11 @@ public class ExplosionNukeGeneric {
 				return;
 			}
 			
+			if(b == ModBlocks.taint || b == ModBlocks.fallout || b == ModBlocks.balefire || b == ModBlocks.fire_digamma) {
+				world.setBlockToAir(x, y, z);
+				return;
+			}
+			
 			if(m == Material.cactus || m == Material.coral || m == Material.leaves || m == Material.plants || m == Material.sponge || m == Material.vine || m == Material.gourd || m == Material.wood) {
 				world.setBlockToAir(x, y, z);
 			}

@@ -11,9 +11,9 @@ import api.hbm.fluidmk2.IFluidStandardSenderMK2;
 import com.hbm.inventory.fluid.trait.FT_Polluting;
 import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.main.NTMSounds;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.util.ForgeDirection;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -23,12 +23,16 @@ public abstract class TileEntityMachinePolluting extends TileEntityMachineBase i
 	public FluidTank smoke;
 	public FluidTank smoke_leaded;
 	public FluidTank smoke_poison;
+	
+	protected ModulePortManFluidAdaptive moduleSmokePorts;
 
 	public TileEntityMachinePolluting(int scount, int buffer) {
 		super(scount);
 		smoke = new FluidTank(Fluids.SMOKE, buffer);
 		smoke_leaded = new FluidTank(Fluids.SMOKE_LEADED, buffer);
 		smoke_poison = new FluidTank(Fluids.SMOKE_POISON, buffer);
+		
+		moduleSmokePorts = new ModulePortManFluidAdaptive(this).setOutputTanks(smoke, smoke_leaded, smoke_poison);
 	}
 	
 	public void pollute(PollutionType type, float amount) {
@@ -41,8 +45,7 @@ public abstract class TileEntityMachinePolluting extends TileEntityMachineBase i
 			int overflow = tank.getFill() - tank.getMaxFill();
 			tank.setFill(tank.getMaxFill());
 			PollutionHandler.incrementPollution(worldObj, xCoord, yCoord, zCoord, type, overflow / 100F);
-			
-			if(worldObj.rand.nextInt(3) == 0) worldObj.playSoundEffect(xCoord, yCoord, zCoord, NTMSounds.VANILLA_HISS, 0.1F, 1.5F);
+			vent();
 		}
 	}
 	public void pollute(FluidType type, FluidTrait.FluidReleaseType release, float amount) {
@@ -54,14 +57,14 @@ public abstract class TileEntityMachinePolluting extends TileEntityMachineBase i
 		HashMap<PollutionType, Float> map = release == FluidTrait.FluidReleaseType.BURN ? trait.burnMap : trait.releaseMap;
 
 		for(Map.Entry<PollutionType, Float> entry : map.entrySet()) {
-			pollute(entry.getKey(), entry.getValue());
+			pollute(entry.getKey(), entry.getValue() * amount);
 		}
 	}
-	
-	public void sendSmoke(int x, int y, int z, ForgeDirection dir) {
-		if(this.smoke.getFill() > 0) this.tryProvide(smoke, worldObj, x, y, z, dir);
-		if(this.smoke_leaded.getFill() > 0) this.tryProvide(smoke_leaded, worldObj, x, y, z, dir);
-		if(this.smoke_poison.getFill() > 0) this.tryProvide(smoke_poison, worldObj, x, y, z, dir);
+
+	protected void vent() {
+		if (worldObj.rand.nextInt(3) == 0) {
+			worldObj.playSoundEffect(xCoord, yCoord, zCoord, NTMSounds.VANILLA_HISS, 0.1F, 1.5F);
+		}
 	}
 	
 	public FluidTank[] getSmokeTanks() {

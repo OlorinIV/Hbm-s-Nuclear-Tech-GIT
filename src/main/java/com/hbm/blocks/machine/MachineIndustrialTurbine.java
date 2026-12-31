@@ -21,7 +21,8 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.RenderGameOverlayEvent.Pre;
@@ -44,51 +45,53 @@ public class MachineIndustrialTurbine extends BlockDummyable implements ITooltip
 	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
 		
 		if(!player.isSneaking()) {
-			
+
 			int[] pos = this.findCore(world, x, y, z);
 			if(pos == null) return true;
 
 			TileEntityTurbineBase entity = (TileEntityTurbineBase) world.getTileEntity(pos[0], pos[1], pos[2]);
 			if(entity != null) {
-				
+
 				ForgeDirection dir = ForgeDirection.getOrientation(entity.getBlockMetadata() - this.offset);
-				
+
 				if(x == entity.xCoord + dir.offsetX * 3 && z == entity.zCoord + dir.offsetZ * 3 && y == entity.yCoord + 1) {
 					if(!world.isRemote) {
 						if(!entity.operational) {
 							world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "hbm:block.chungusLever", 1.5F, 1.0F);
 							entity.onLeverPull();
 						} else {
-							player.addChatComponentMessage(new ChatComponentText(EnumChatFormatting.RED + "Cannot change compressor setting while operational!"));
+							player.addChatComponentMessage(new ChatComponentTranslation("chat.machine.industrial_turbine.operational").setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
 						}
 					}
 					return true;
 				}
 			}
 		}
-		
+
 		return false;
 	}
 
 	@Override public int[] getDimensions() { return new int[] { 2, 0, 3, 3, 1, 1 }; }
 	@Override public int getOffset() { return 3; }
-
+	@Override
+	public int[][] getAllPorts(ForgeDirection dir) {
+		return rotatePorts(new int[][] {
+			{1, 0, 3, ForgeDirection.EAST.ordinal()},
+			{-1, 0, 3, ForgeDirection.WEST.ordinal()},
+			{1, 0, -1, ForgeDirection.EAST.ordinal()},
+			{-1, 0, -1, ForgeDirection.WEST.ordinal()},
+			{0, 2, 3, ForgeDirection.UP.ordinal()},
+			{0, 2, -1, ForgeDirection.UP.ordinal()},
+			{0, 1, -3, ForgeDirection.NORTH.ordinal()}
+		}, dir);
+	}
 	@Override
 	public void fillSpace(World world, int x, int y, int z, ForgeDirection dir, int o) {
 		super.fillSpace(world, x, y, z, dir, o);
 
-		x += dir.offsetX * o;
-		z += dir.offsetZ * o;
-		
-		ForgeDirection rot = dir.getRotation(ForgeDirection.UP);
-
-		this.makeExtra(world, x + dir.offsetX * 3 + rot.offsetX, y, z + dir.offsetZ * 3 + rot.offsetZ);
-		this.makeExtra(world, x + dir.offsetX * 3 - rot.offsetX, y, z + dir.offsetZ * 3 - rot.offsetZ);
-		this.makeExtra(world, x - dir.offsetX * 1 + rot.offsetX, y, z - dir.offsetZ * 1 + rot.offsetZ);
-		this.makeExtra(world, x - dir.offsetX * 1 - rot.offsetX, y, z - dir.offsetZ * 1 - rot.offsetZ);
-		this.makeExtra(world, x + dir.offsetX * 3, y + 2, z + dir.offsetZ * 3);
-		this.makeExtra(world, x - dir.offsetX * 1, y + 2, z - dir.offsetZ * 1);
-		this.makeExtra(world, x - dir.offsetX * 3, y + 1, z - dir.offsetZ * 3);
+		for(int[] offset : getAllPorts(dir)) {
+			this.makeExtra(world, x + offset[0], y + offset[1], z + offset[2]);
+		}
 	}
 
 	@Override

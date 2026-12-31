@@ -15,6 +15,8 @@ import com.hbm.sound.AudioWrapper;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.IUpgradeInfoProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
+import com.hbm.tileentity.TilePort.PortDef;
+import com.hbm.tileentity.TilePortShapes;
 
 import api.hbm.energymk2.IBatteryItem;
 import api.hbm.energymk2.IEnergyReceiverMK2;
@@ -243,9 +245,12 @@ public class TileEntityMachineSchrabidiumTransmutator extends TileEntityMachineB
     }
 
     private void updateConnections() {
+        this.setupPowerPorts(getPorts());
+        this.receivePower();
+    }
 
-        for(ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS)
-            this.trySubscribe(worldObj, xCoord + dir.offsetX, yCoord + dir.offsetY, zCoord + dir.offsetZ, dir);
+    public PortDef[] getPorts() {
+        return TilePortShapes.around(xCoord, yCoord, zCoord);
     }
 
     @Override

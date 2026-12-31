@@ -458,9 +458,9 @@ public abstract class EntityRailCarBase extends Entity implements ILookOverlay {
 		}
 		
 		@Override protected void entityInit() {
-			this.dataWatcher.addObject(3, new Integer(0));
-			this.dataWatcher.addObject(4, new Float(1F));
-			this.dataWatcher.addObject(5, new Float(1F));
+		this.dataWatcher.addObject(3, Integer.valueOf(0));
+		this.dataWatcher.addObject(4, Float.valueOf(1F));
+		this.dataWatcher.addObject(5, Float.valueOf(1F));
 		}
 		
 		@Override protected void writeEntityToNBT(NBTTagCompound nbt) { }

@@ -31,9 +31,9 @@ public class NumberDisplay {
 	protected GuiInfoContainer gui;
 	
 	/** The display's X coordinate **/
-	private int displayX;
+	private final int displayX;
 	/** The display's Y coordinate **/
-	private int displayY;
+	private final int displayY;
 	/** The display's color, in hexadecimal **/
 	private int color;
 	/** The amount of padding between digits, default 3 **/
@@ -65,8 +65,8 @@ public class NumberDisplay {
 	private int thickness = 1;
 	/**
 	 * Construct a new number display
-	 * @param dX X coordinate of the display
-	 * @param dY Y coordinate of the display
+	 * @param x X coordinate of the display
+	 * @param y Y coordinate of the display
 	 * @param c Enum Color to use, invalid enums will default to yellow
 	 */
 	public NumberDisplay(GuiInfoContainer gui, int x, int y, EnumChatFormatting c)
@@ -335,7 +335,7 @@ public class NumberDisplay {
 			formatForFloat();
 		else
 		{
-			toDisp = new Long(Math.round(numIn.doubleValue())).toString().toCharArray();
+		toDisp = Long.valueOf(Math.round(numIn.doubleValue())).toString().toCharArray();
 			toDisp = truncOrExpand();
 		}
 	}

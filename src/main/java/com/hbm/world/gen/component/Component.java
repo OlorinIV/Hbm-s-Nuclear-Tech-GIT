@@ -449,9 +449,10 @@ abstract public class Component extends StructureComponent {
 		int posZ = this.getZWithOffset(featureX, featureZ);
 
 		placeBlockAtCurrentPosition(world, ModBlocks.bobblehead, rand.nextInt(16), featureX, featureY, featureZ, box);
-		TileEntityBobble bobble = (TileEntityBobble) world.getTileEntity(posX, posY, posZ);
+		TileEntity tile = world.getTileEntity(posX, posY, posZ);
 
-		if(bobble != null) {
+		if(tile instanceof TileEntityBobble) {
+			TileEntityBobble bobble = (TileEntityBobble) tile;
 			bobble.type = BobbleType.values()[rand.nextInt(BobbleType.values().length - 1) + 1];
 			bobble.markDirty();
 		}
@@ -830,7 +831,7 @@ abstract public class Component extends StructureComponent {
 		}
 	}
 
-	/** Sets the core block for a BlockDummyable multiblock. WARNING: Does not take {@link com.hbm.blocks.BlockDummyable#getDirModified(ForgeDirection)} or {@link com.hbm.blocks.BlockDummyable#getMetaForCore(World, int, int, int, EntityPlayer, int)}
+	/** Sets the core block for a BlockDummyable multiblock. WARNING: Does not take {@code BlockDummyable#getDirModified(ForgeDirection)} or {@code BlockDummyable#getMetaForCore(World, int, int, int, EntityPlayer, int)}
 	 * into account yet! This will be changed as it comes up!<br>
 	 * For BlockDummyables, 'dir' <b>always</b> faces the player, being the opposite of the player's direction. This is already taken into account. */
 	protected void placeCore(World world, StructureBoundingBox box, Block block, ForgeDirection dir, int x, int y, int z) {

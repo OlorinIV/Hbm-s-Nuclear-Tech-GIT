@@ -33,8 +33,8 @@ public class EntitySawblade extends EntityThrowableInterp {
 	@Override
 	protected void entityInit() {
 		super.entityInit();
-		this.dataWatcher.addObject(10, new Integer(0));
-		this.dataWatcher.addObject(11, new Integer(0));
+		this.dataWatcher.addObject(10, Integer.valueOf(0));
+		this.dataWatcher.addObject(11, Integer.valueOf(0));
 	}
 
 	public EntitySawblade setOrientation(int rot) {

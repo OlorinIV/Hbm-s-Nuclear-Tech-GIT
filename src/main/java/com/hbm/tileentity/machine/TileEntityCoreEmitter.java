@@ -11,12 +11,12 @@ import com.hbm.inventory.container.ContainerCoreEmitter;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTank;
 import com.hbm.inventory.gui.GUICoreEmitter;
-import com.hbm.lib.Library;
 import com.hbm.lib.ModDamageSource;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.CompatEnergyControl;
-import com.hbm.util.fauxpointtwelve.DirPos;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -58,6 +58,9 @@ public class TileEntityCoreEmitter extends TileEntityMachineBase implements IEne
 		super(0);
 		tank = new FluidTank(Fluids.CRYOGEL, 64000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -68,11 +71,9 @@ public class TileEntityCoreEmitter extends TileEntityMachineBase implements IEne
 	public void updateEntity() {
 
 		if (!worldObj.isRemote) {
-            
-            for(DirPos pos : getConPos()) {
-                trySubscribe(worldObj, pos);
-                trySubscribe(tank.getTankType(), worldObj, pos);
-            }
+			
+			this.setupAllPorts(getPorts());
+			this.updatePortPIFIFO();
 			
 			watts = MathHelper.clamp_int(watts, 1, 100);
 			long demand = maxPower * watts / 2000;
@@ -191,17 +192,6 @@ public class TileEntityCoreEmitter extends TileEntityMachineBase implements IEne
 		this.isOn = buf.readBoolean();
 		tank.deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 	
 	public long getPowerScaled(long i) {
 		return (power * i) / maxPower;
@@ -372,25 +362,17 @@ public class TileEntityCoreEmitter extends TileEntityMachineBase implements IEne
 			this.markChanged();
 			return null;
 		}
-		
+
 		if((PREFIX_FUNCTION + "toggle").equals(name)) {
 			this.isOn = !this.isOn;
 			this.markChanged();
 			return null;
 		}
-			
-		
+
 		if((PREFIX_FUNCTION + "switch").equals(name) && params.length > 0) {
-			if("on".equals(params[0])) {
-				this.isOn = true;
-				this.markChanged();
-				return null;
-			}
-			if("off".equals(params[0])) {
-				this.isOn = false;
-				this.markChanged();
-				return null;
-			}
+			this.isOn = IRORInteractive.parseBool(params[0]);
+			this.markChanged();
+			return null;
 		}
 		
 		return null;

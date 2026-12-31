@@ -92,6 +92,7 @@ public class EntityMappings {
 		addEntity(EntityBombletZeta.class, "entity_zeta", 1000);
 		addEntity(EntityOrangeFX.class, "entity_agent_orange", 1000);
 		addEntity(EntityDeathBlast.class, "entity_laser_blast", 1000);
+		addEntity(EntityOrbitalLaser.class, "entity_orbital_laser", 1000);
 		addEntity(EntityBurningFOEQ.class, "entity_burning_foeq", 1000);
 		addEntity(EntityFallingNuke.class, "entity_falling_bomb", 1000);
 		addEntity(EntityBulletBaseNT.class, "entity_bullet_mk3", 250, false);
@@ -99,7 +100,7 @@ public class EntityMappings {
 		addEntity(EntityBulletBaseMK4CL.class, "entity_bullet_mk4_cl", 250, false);
 		addEntity(EntityBulletBeamBase.class, "entity_beam_mk4", 250, false);
 		addEntity(EntityGrenadeUniversal.class, "entity_grenade_universal", 250, false);
-		addEntity(EntityMinerRocket.class, "entity_miner_lander", 1000);
+		addEntity(EntitySatellitePod.class, "entity_miner_lander", 1000);
 		addEntity(EntityFogFX.class, "entity_nuclear_fog", 1000);
 		addEntity(EntityDuchessGambit.class, "entity_duchessgambit", 1000);
 		addEntity(EntityMissileEMPStrong.class, "entity_missile_emp_strong", 1000);
@@ -110,7 +111,8 @@ public class EntityMappings {
 		addEntity(EntityTom.class, "entity_tom_the_moonstone", 1000);
 		addEntity(EntityTomBlast.class, "entity_tom_bust", 1000);
 		addEntity(EntityBuilding.class, "entity_falling_building", 1000);
-		addEntity(EntitySoyuz.class, "entity_soyuz", 1000);
+		addEntity(EntityRocketSoyuz.class, "entity_soyuz", 1000);
+		addEntity(EntityRocketLambda.class, "entity_lambda_rocket", 1000);
 		addEntity(EntitySoyuzCapsule.class, "entity_soyuz_capsule", 1000);
 		addEntity(EntityParachuteCrate.class, "entity_parachute_crate", 1000);
 		addEntity(EntityMovingItem.class, "entity_c_item", 1000);
@@ -122,6 +124,7 @@ public class EntityMappings {
 		addEntity(EntityWastePearl.class, "entity_waste_pearl", 1000);
 		addEntity(EntityBOTPrimeHead.class, "entity_balls_o_tron",  1000);
 		addEntity(EntityBOTPrimeBody.class, "entity_balls_o_tron_seg", 1000);
+		addEntity(EntityMass.class, "entity_mass", 1000);
 		addEntity(EntityBlockSpider.class, "entity_taintcrawler", 1000);
 		addEntity(EntityRBMKDebris.class, "entity_rbmk_debris", 1000);
 		addEntity(EntityUFO.class, "entity_ntm_ufo", 1000);

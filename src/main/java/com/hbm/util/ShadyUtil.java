@@ -2,17 +2,11 @@ package com.hbm.util;
 
 import com.google.common.collect.Sets;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
-import java.util.HashSet;
-import java.util.Random;
 import java.util.Set;
 
 /**
- * Handles anything regarding hashes, base64 encoding, etc. Shady looking stuff, that is
+ * Holds the UUIDs used for player accessories and a few cosmetic client effects.
  * @author hbm
- *
  */
 public class ShadyUtil {
 
@@ -23,8 +17,6 @@ public class ShadyUtil {
 	public static String Dafnik = "3af1c262-61c0-4b12-a4cb-424cc3a9c8c0";
 	public static String a20 = "4729b498-a81c-42fd-8acd-20d6d9f759e0";
 	public static String LordVertice = "a41df45e-13d8-4677-9398-090d3882b74f";
-	public static String CodeRed_ = "912ec334-e920-4dd7-8338-4d9b2d42e0a1";
-	public static String dxmaster769 = "62c168b2-d11d-4dbf-9168-c6cea3dcb20e";
 	public static String Dr_Nostalgia = "e82684a7-30f1-44d2-ab37-41b342be1bbd";
 	public static String Samino2 = "87c3960a-4332-46a0-a929-ef2a488d1cda";
 	public static String Hoboy03new = "d7f29d9c-5103-4f6f-88e1-2632ff95973f";
@@ -50,62 +42,10 @@ public class ShadyUtil {
 	public static String ege444 = "42ee978c-442a-4cd8-95b6-29e469b6df10";
 	public static String LePeeperSauvage = "433c2bb7-018c-4d51-acfe-27f907432b5e";
 
-	public static final Set<String> hashes = new HashSet();
-	static {
-		hashes.add("41de5c372b0589bbdb80571e87efa95ea9e34b0d74c6005b8eab495b7afd9994");
-		hashes.add("31da6223a100ed348ceb3254ceab67c9cc102cb2a04ac24de0df3ef3479b1036");
-	}
-
 	public static Set<String> contributors = Sets.newHashSet(new String[] {
 			"06ab7c03-55ce-43f8-9d3c-2850e3c652de", //mustang_rudolf
 			"5bf069bc-5b46-4179-aafe-35c0a07dee8b", //JMF781
 			"ccd9aa1c-26b9-4dde-8f37-b96f8d99de22", //kakseao
 			});
 
-	// simple cryptographic utils
-	@Deprecated public static String encode(String msg) { return Base64.getEncoder().encodeToString(msg.getBytes()); }
-	@Deprecated public static String decode(String msg) { return new String(Base64.getDecoder().decode(msg)); }
-
-	/** complete fucking shit */
-	public static String smoosh(String s1, String s2, String s3, String s4) {
-
-		Random rand = new Random();
-		String s = "";
-
-		byte[] b1 = s1.getBytes();
-		byte[] b2 = s2.getBytes();
-		byte[] b3 = s3.getBytes();
-		byte[] b4 = s4.getBytes();
-
-		if(b1.length == 0 || b2.length == 0 || b3.length == 0 || b4.length == 0) return "";
-
-		s += s1;
-		rand.setSeed(b1[0]);
-		s += rand.nextInt(0xffffff);
-		s += s2;
-		rand.setSeed(rand.nextInt(0xffffff) + b2[0]);
-		rand.setSeed(b2[0]);
-		s += rand.nextInt(0xffffff);
-		s += s3;
-		rand.setSeed(rand.nextInt(0xffffff) + b3[0]);
-		rand.setSeed(b3[0]);
-		s += rand.nextInt(0xffffff);
-		s += s4;
-		rand.setSeed(rand.nextInt(0xffffff) + b4[0]);
-		rand.setSeed(b4[0]);
-		s += rand.nextInt(0xffffff);
-		return getHash(s);
-	}
-
-	/** Simple SHA256 call */
-	public static String getHash(String inp) {
-		try {
-			MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
-			byte[] bytes = sha256.digest(inp.getBytes());
-			String str = "";
-			for(int b : bytes) str = str + Integer.toString((b & 0xFF) + 256, 16).substring(1);
-			return str;
-		} catch(NoSuchAlgorithmException e) { }
-		return "";
-	}
 }

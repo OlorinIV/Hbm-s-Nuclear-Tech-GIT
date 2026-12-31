@@ -19,8 +19,9 @@ import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.IUpgradeInfoProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
 import com.hbm.util.BobMathUtil;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.CompatEnergyControl;
-import com.hbm.util.fauxpointtwelve.DirPos;
 import com.hbm.util.i18n.I18nUtil;
 
 import api.hbm.energymk2.IEnergyReceiverMK2;
@@ -41,7 +42,7 @@ public class TileEntityMachineLiquefactor extends TileEntityMachineBase implemen
 
 
 	public long power;
-	public static final long maxPower = 100000;
+	public static final long maxPower = 100_000;
 	public static final int usageBase = 250;
 	public int usage;
 	public int progress;
@@ -58,6 +59,9 @@ public class TileEntityMachineLiquefactor extends TileEntityMachineBase implemen
 		super(4);
 		tank = new FluidTank(Fluids.NONE, 24_000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.liquefactor(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -68,9 +72,11 @@ public class TileEntityMachineLiquefactor extends TileEntityMachineBase implemen
 	public void updateEntity() {
 
 		if(!worldObj.isRemote) {
+			
+			this.setupAllPorts(getPorts());
+			this.updatePortPIFIFO();
+			
 			this.power = Library.chargeTEFromItems(slots, 1, power, maxPower);
-
-			this.updateConnections();
 
 			upgradeManager.checkSlots(slots, 2, 3);
 			int speed = upgradeManager.getLevel(UpgradeType.SPEED);
@@ -85,38 +91,17 @@ public class TileEntityMachineLiquefactor extends TileEntityMachineBase implemen
 			else
 				this.progress = 0;
 
-			this.sendFluid();
-
 			this.networkPackNT(50);
 		}
 	}
 
-	private void updateConnections() {
-		for(DirPos pos : getConPos()) {
-			this.trySubscribe(worldObj, pos.getX(), pos.getY(), pos.getZ(), pos.getDir());
-		}
-	}
-
-	private void sendFluid() {
-		for(DirPos pos : getConPos()) {
-			this.tryProvide(tank, worldObj, pos.getX(), pos.getY(), pos.getZ(), pos.getDir());
-		}
-	}
-
-	private DirPos[] getConPos() {
-		return new DirPos[] {
-			new DirPos(xCoord, yCoord + 4, zCoord, Library.POS_Y),
-			new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-			new DirPos(xCoord + 2, yCoord + 1, zCoord, Library.POS_X),
-			new DirPos(xCoord - 2, yCoord + 1, zCoord, Library.NEG_X),
-			new DirPos(xCoord, yCoord + 1, zCoord + 2, Library.POS_Z),
-			new DirPos(xCoord, yCoord + 1, zCoord - 2, Library.NEG_Z)
-		};
-	}
-
 	@Override
-	public boolean isItemValidForSlot(int i, ItemStack itemStack) {
-		return i == 0 && LiquefactionRecipes.getOutput(itemStack) != null;
+	public boolean isItemValidForSlot(int slot, ItemStack itemStack) {
+		if(slot == 0) return LiquefactionRecipes.getOutput(itemStack) != null;
+		if(slot == 1) return this.isBattery(itemStack);
+		if(slot == 2 || slot == 3) return this.isUpgrade(itemStack);
+		if(slot == 4) return this.isFluidID(itemStack);
+		return false;
 	}
 
 	@Override
@@ -181,12 +166,16 @@ public class TileEntityMachineLiquefactor extends TileEntityMachineBase implemen
 	public void readFromNBT(NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		tank.readFromNBT(nbt, "tank");
+		this.power = nbt.getLong("power");
+		this.progress = nbt.getInteger("progress");
 	}
 
 	@Override
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 		tank.writeToNBT(nbt, "tank");
+		nbt.setLong("power", power);
+		nbt.setInteger("progress", progress);
 	}
 
 	@Override

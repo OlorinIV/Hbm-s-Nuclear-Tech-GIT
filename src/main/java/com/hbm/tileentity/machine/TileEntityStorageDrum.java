@@ -12,15 +12,15 @@ import com.hbm.inventory.gui.GUIStorageDrum;
 import com.hbm.items.ModItems;
 import com.hbm.items.special.ItemWasteLong;
 import com.hbm.items.special.ItemWasteShort;
-import com.hbm.lib.Library;
 import com.hbm.tileentity.IFluidCopiable;
 import com.hbm.tileentity.IBufPacketReceiver;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.ContaminationUtil;
 import com.hbm.util.ContaminationUtil.ContaminationType;
 import com.hbm.util.ContaminationUtil.HazardType;
-import com.hbm.util.fauxpointtwelve.DirPos;
 
 import api.hbm.fluidmk2.IFluidStandardSenderMK2;
 import cpw.mods.fml.relauncher.Side;
@@ -41,7 +41,6 @@ public class TileEntityStorageDrum extends TileEntityMachineBase implements IFlu
 
 	public FluidTank[] tanks;
 	private static final int[] slots_arr = new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 };
-	public int age = 0;
 
 	public TileEntityStorageDrum() {
 		super(24);
@@ -49,6 +48,9 @@ public class TileEntityStorageDrum extends TileEntityMachineBase implements IFlu
 		tanks[0] = new FluidTank(Fluids.WASTEFLUID, 16000);
 		tanks[1] = new FluidTank(Fluids.WASTEGAS, 16000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -59,6 +61,9 @@ public class TileEntityStorageDrum extends TileEntityMachineBase implements IFlu
 	public void updateEntity() {
 
 		if(!worldObj.isRemote) {
+
+			this.setupFluidPorts(getPorts());
+			this.updatePortFIFO();
 
 			float rad = 0;
 
@@ -141,16 +146,6 @@ public class TileEntityStorageDrum extends TileEntityMachineBase implements IFlu
 				}
 			}
 
-			age++;
-
-			if(age >= 20)
-				age -= 20;
-
-            for(DirPos pos : getConPos()) {
-                tryProvide(tanks[0].getTankType(), worldObj, pos);
-                tryProvide(tanks[1].getTankType(), worldObj, pos);
-            }
-
 			this.networkPackNT(25);
 
 			if(rad > 0) {
@@ -168,17 +163,6 @@ public class TileEntityStorageDrum extends TileEntityMachineBase implements IFlu
 		tanks[0].deserialize(buf);
 		tanks[1].deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 
 	private void radiate(World world, int x, int y, int z, float rads) {
 

@@ -64,8 +64,8 @@ public class EntityGrenadeUniversal extends EntityThrowableInterp {
 	public void entityInit() {
 		super.entityInit();
 		this.dataWatcher.addObjectByDataType(DW_GRENADE, 5);
-		this.dataWatcher.addObject(DW_BOUNCES, new Integer(0));
-		this.dataWatcher.addObject(DW_TRAIL, new Integer(0));
+		this.dataWatcher.addObject(DW_BOUNCES, Integer.valueOf(0));
+		this.dataWatcher.addObject(DW_TRAIL, Integer.valueOf(0));
 	}
 	
 	public EntityGrenadeUniversal setTrail(int trail) {

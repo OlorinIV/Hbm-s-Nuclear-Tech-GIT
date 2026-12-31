@@ -245,13 +245,14 @@ public class FalloutConfigJSON {
 			for(Triplet<Block, Integer, Integer> choice : blocks) {
 				weight += choice.getZ();
 			}
+			if(weight <= 0) return null;
 			
 			int r = rand.nextInt(weight);
 			
 			for(Triplet<Block, Integer, Integer> choice : blocks) {
 				r -= choice.getZ();
 				
-				if(r <= 0) {
+				if(r < 0) {
 					return new MetaBlock(choice.getX(), choice.getY());
 				}
 			}

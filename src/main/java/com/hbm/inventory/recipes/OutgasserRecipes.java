@@ -52,6 +52,7 @@ public class OutgasserRecipes extends SerializableRecipe {
 		recipes.put(new ComparableStack(Blocks.brown_mushroom),	new OutgasserRecipe(new ItemStack(ModBlocks.mush), null, 10_000L));
 		recipes.put(new ComparableStack(Blocks.red_mushroom),	new OutgasserRecipe(new ItemStack(ModBlocks.mush), null, 10_000L));
 		recipes.put(new ComparableStack(Items.mushroom_stew),	new OutgasserRecipe(new ItemStack(ModItems.glowing_stew), null, 10_000L));
+		recipes.put(new ComparableStack(Items.potato), new OutgasserRecipe(new ItemStack(Items.poisonous_potato), null, 10_000L));
 
 		recipes.put(new OreDictStack(COAL.gem()),		new OutgasserRecipe(DictFrame.fromOne(ModItems.oil_tar, EnumTarType.COAL, 1), new FluidStack(Fluids.SYNGAS, 50), 10_000L));
 		recipes.put(new OreDictStack(COAL.dust()),		new OutgasserRecipe(DictFrame.fromOne(ModItems.oil_tar, EnumTarType.COAL, 1), new FluidStack(Fluids.SYNGAS, 50), 10_000L));
@@ -125,7 +126,7 @@ public class OutgasserRecipes extends SerializableRecipe {
 		if(obj.has("solidOutput")) solidOutput = this.readItemStack(obj.get("solidOutput").getAsJsonArray());
 		if(obj.has("fluidOutput")) fluidOutput = this.readFluidStack(obj.get("fluidOutput").getAsJsonArray());
 		if(obj.has("fluxNeeded")) {
-			fluxNeeded = this.readValue(obj.get("fluxNeeded").getAsJsonArray());
+			fluxNeeded = obj.get("fluxNeeded").getAsLong();
 			if(fluxNeeded == 0) fluxNeeded = 10_000L;
 		}
 
@@ -154,10 +155,7 @@ public class OutgasserRecipes extends SerializableRecipe {
 			this.writeFluidStack(rec.getValue().liquidOutput, writer);
 		}
 
-		if(rec.getValue().fluxNeeded != 0L) {
-			writer.name("fluxNeeded");
-			this.writeValue(rec.getValue().fluxNeeded, writer);
-		}
+		writer.name("fluxNeeded").value(rec.getValue().fluxNeeded);
 
 		writer.name("fusionOnly").value(rec.getValue().fusionOnly);
 	}

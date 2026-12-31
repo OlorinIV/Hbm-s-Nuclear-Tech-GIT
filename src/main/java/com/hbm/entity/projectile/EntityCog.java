@@ -34,8 +34,8 @@ public class EntityCog extends EntityThrowableInterp {
 	@Override
 	protected void entityInit() {
 		super.entityInit();
-		this.dataWatcher.addObject(10, new Integer(0));
-		this.dataWatcher.addObject(11, new Integer(0));
+		this.dataWatcher.addObject(10, Integer.valueOf(0));
+		this.dataWatcher.addObject(11, Integer.valueOf(0));
 	}
 
 	public EntityCog setOrientation(int rot) {
@@ -125,14 +125,6 @@ public class EntityCog extends EntityThrowableInterp {
 
 	@Override
 	public void onUpdate() {
-
-		if(!worldObj.isRemote) {
-			int orientation = this.dataWatcher.getWatchableObjectInt(10);
-			if(orientation >= 6 && !this.inGround) {
-				this.dataWatcher.updateObject(10, orientation - 6);
-			}
-		}
-
 		super.onUpdate();
 	}
 

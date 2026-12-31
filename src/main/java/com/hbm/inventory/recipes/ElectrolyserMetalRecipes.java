@@ -178,7 +178,7 @@ public class ElectrolyserMetalRecipes extends SerializableRecipe {
 		return new ElectrolysisMetalRecipe(
 				moltenProducts.get(0),
 				moltenProducts.size() > 1 ? moltenProducts.get(1) : null,
-				20,
+				400,
 				solidProducts.toArray(new ItemStack[0]));
 	}
 
@@ -258,7 +258,7 @@ public class ElectrolyserMetalRecipes extends SerializableRecipe {
 		ItemStack[] byproducts = new ItemStack[0];
 		if(obj.has("byproducts")) byproducts = this.readItemStackArray(obj.get("byproducts").getAsJsonArray());
 
-		int duration = 600;
+		int duration = 400;
 		if(obj.has("duration")) duration = obj.get("duration").getAsInt();
 
 		recipes.put(input, new ElectrolysisMetalRecipe(output1, output2, duration, byproducts));
@@ -308,7 +308,7 @@ public class ElectrolyserMetalRecipes extends SerializableRecipe {
 			this.output1 = output1;
 			this.output2 = output2;
 			this.byproduct = byproduct;
-			this.duration = 320;
+			this.duration = 400;
 		}
 		public ElectrolysisMetalRecipe(MaterialStack output1, MaterialStack output2, int duration, ItemStack... byproduct) {
 			this.output1 = output1;

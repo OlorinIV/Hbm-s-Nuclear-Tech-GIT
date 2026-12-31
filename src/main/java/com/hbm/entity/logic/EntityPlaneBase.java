@@ -69,7 +69,7 @@ public abstract class EntityPlaneBase extends Entity implements IChunkLoader {
 	@Override
 	protected void entityInit() {
 		init(ForgeChunkManager.requestTicket(MainRegistry.instance, worldObj, Type.ENTITY));
-		this.dataWatcher.addObject(17, new Float(50F));
+		this.dataWatcher.addObject(17, Float.valueOf(50F));
 	}
 
 	@Override

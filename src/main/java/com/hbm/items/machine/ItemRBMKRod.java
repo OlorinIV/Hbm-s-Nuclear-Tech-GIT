@@ -331,6 +331,7 @@ public class ItemRBMKRod extends Item {
 		}
 
 		double enrichment = getEnrichment(stack);
+		String flux = selfRate > 0 ? "(x" + EnumChatFormatting.RED + " + " + selfRate + "" + EnumChatFormatting.WHITE + ")" : "x";
 
 		if(enrichment < 1) {
 			enrichment = reactivityModByEnrichment(enrichment);

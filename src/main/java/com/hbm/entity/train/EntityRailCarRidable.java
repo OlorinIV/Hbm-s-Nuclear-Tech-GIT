@@ -218,7 +218,7 @@ public abstract class EntityRailCarRidable extends EntityRailCarCargo {
 			this.dataWatcher.updateObject(4, index);
 		}
 		
-		@Override protected void entityInit() { this.dataWatcher.addObject(3, new Integer(0)); this.dataWatcher.addObject(4, new Integer(0)); }
+	@Override protected void entityInit() { this.dataWatcher.addObject(3, Integer.valueOf(0)); this.dataWatcher.addObject(4, Integer.valueOf(0)); }
 		@Override protected void writeEntityToNBT(NBTTagCompound nbt) { }
 		@Override public boolean writeToNBTOptional(NBTTagCompound nbt) { return false; }
 		@Override public void readEntityFromNBT(NBTTagCompound nbt) { this.setDead(); }

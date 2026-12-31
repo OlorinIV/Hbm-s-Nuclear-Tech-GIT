@@ -62,6 +62,7 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 	public boolean geigerSound = false;
 	public boolean customGeiger = false;
 	public boolean hardLanding = false;
+	public boolean reinforcedChest = false;
 	public int dashCount = 0;
 	public int stepSize = 0;
 	public String step;
@@ -107,6 +108,11 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 
 	public ArmorFSB setHasHardLanding(boolean hardLanding) {
 		this.hardLanding = hardLanding;
+		return this;
+	}
+
+	public ArmorFSB setReinforcedChest() {
+		this.reinforcedChest = true;
 		return this;
 	}
 	
@@ -166,6 +172,7 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 		this.geigerSound = original.geigerSound;
 		this.customGeiger = original.customGeiger;
 		this.hardLanding = original.hardLanding;
+		this.reinforcedChest = original.reinforcedChest;
 		this.dashCount = original.dashCount;
 		this.stepSize = original.stepSize;
 		this.step = original.step;
@@ -222,19 +229,12 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 
 				ItemStack armor = player.inventory.armorInventory[i];
 
-				if(armor == null || !(armor.getItem() instanceof ArmorFSB))
-					return false;
-
-				if(((ArmorFSB) armor.getItem()).getArmorMaterial() != chestplate.getArmorMaterial())
-					return false;
-
-				if(!((ArmorFSB) armor.getItem()).isArmorEnabled(armor))
-					return false;
+				if(armor == null || !(armor.getItem() instanceof ArmorFSB)) return false;
+				if(((ArmorFSB) armor.getItem()).getArmorMaterial() != chestplate.getArmorMaterial()) return false;
+				if(!((ArmorFSB) armor.getItem()).isArmorEnabled(armor)) return false;
 			}
-
 			return true;
 		}
-
 		return false;
 	}
 
@@ -251,16 +251,11 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 
 				ItemStack armor = player.inventory.armorInventory[i];
 
-				if(armor == null || !(armor.getItem() instanceof ArmorFSB))
-					return false;
-
-				if(((ArmorFSB) armor.getItem()).getArmorMaterial() != chestplate.getArmorMaterial())
-					return false;
+				if(armor == null || !(armor.getItem() instanceof ArmorFSB)) return false;
+				if(((ArmorFSB) armor.getItem()).getArmorMaterial() != chestplate.getArmorMaterial()) return false;
 			}
-
 			return true;
 		}
-
 		return false;
 	}
 
@@ -358,7 +353,7 @@ public class ArmorFSB extends ItemArmor implements IArmorDisableModel {
 				}
 			}
 
-			if(chestplate.fall != null)
+			if(chestplate.fall != null && player.fallDistance > 0.5)
 				player.playSound(chestplate.fall, 0.5F, 1.0F);
 		}
 	}

@@ -102,7 +102,7 @@ public class PowderRecipes {
 		//Cryolite
 		CraftingManager.addShapelessAuto(DictFrame.fromOne(ModItems.chunk_ore, ItemEnums.EnumChunkType.CRYOLITE), new Object[] { NA.dust(), AL.dust(), F.dust(), F.dust(), KEY_TOOL_CHEMISTRYSET });
 		
-		for(int i = 0; i < 15; i++) CraftingManager.addShapelessAuto(new ItemStack(ModItems.crayon, 4, i), new Object[] { new ItemStack(ModItems.chemical_dye, 1, i), ANY_TAR.any(), Items.paper });
+		for(int i = 0; i < 16; i++) CraftingManager.addShapelessAuto(new ItemStack(ModItems.crayon, 4, i), new Object[] { new ItemStack(ModItems.chemical_dye, 1, i), ANY_TAR.any(), Items.paper });
 
 	}
 }

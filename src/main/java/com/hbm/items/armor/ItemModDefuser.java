@@ -49,7 +49,7 @@ public class ItemModDefuser extends ItemArmorMod {
 	public static boolean castrateCreeper(EntityCreeper creeper, EntityLivingBase entity, boolean dropItem) {
 		
 		creeper.setCreeperState(-1);
-		creeper.getDataWatcher().updateObject(18, new Byte((byte) 0));
+		creeper.getDataWatcher().updateObject(18, Byte.valueOf((byte) 0));
 
 		if(!creeper.worldObj.isRemote) {
 			EntityAICreeperSwell toRem = null;

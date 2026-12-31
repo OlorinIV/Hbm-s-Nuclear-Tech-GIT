@@ -8,6 +8,7 @@ import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTank;
 import com.hbm.main.MainRegistry;
 import com.hbm.tileentity.TileEntityLoadedBase;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.BobMathUtil;
 
 import api.hbm.fluidmk2.IFillableItem;
@@ -35,6 +36,18 @@ public class TileEntityRefueler extends TileEntityLoadedBase implements IFluidSt
 		tank = new FluidTank(Fluids.KEROSENE, 100);
 	}
 
+	protected PortDef[] cachedPorts;
+	
+	public PortDef[] getPorts() {
+		if(cachedPorts == null) {
+			ForgeDirection dir = ForgeDirection.getOrientation(this.getBlockMetadata()).getOpposite();
+			cachedPorts = new PortDef[] {
+					PortDef.make(xCoord + dir.offsetX, yCoord, zCoord + dir.offsetZ, dir),
+			};
+		}
+		return cachedPorts;
+	}
+
 	@SuppressWarnings("unchecked")
 	@Override
 	public void updateEntity() {
@@ -42,7 +55,9 @@ public class TileEntityRefueler extends TileEntityLoadedBase implements IFluidSt
 		ForgeDirection rot = dir.getRotation(ForgeDirection.UP);
 
 		if(!worldObj.isRemote) {
-			trySubscribe(tank.getTankType(), worldObj, xCoord + dir.offsetX, yCoord, zCoord + dir.offsetZ, dir);
+			
+			this.setupFluidPorts(getPorts());
+			this.updatePortFIFO();
 
 			isOperating = false;
 

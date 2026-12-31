@@ -5,11 +5,11 @@ import com.hbm.inventory.container.ContainerCoreReceiver;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTank;
 import com.hbm.inventory.gui.GUICoreReceiver;
-import com.hbm.lib.Library;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.CompatEnergyControl;
-import com.hbm.util.fauxpointtwelve.DirPos;
 
 import api.hbm.block.ILaserable;
 import api.hbm.energymk2.IEnergyProviderMK2;
@@ -43,6 +43,9 @@ public class TileEntityCoreReceiver extends TileEntityMachineBase implements IEn
 		super(0);
 		tank = new FluidTank(Fluids.CRYOGEL, 64000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -53,13 +56,11 @@ public class TileEntityCoreReceiver extends TileEntityMachineBase implements IEn
 	public void updateEntity() {
 
 		if (!worldObj.isRemote) {
-            
-            for(DirPos pos : getConPos()) trySubscribe(tank.getTankType(), worldObj, pos);
+			
+			this.setupAllPorts(getPorts());
+			this.updatePortPOFIFO();
 			
 			power = joules * 5000;
-			
-			for(ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS)
-				this.tryProvide(worldObj, xCoord + dir.offsetX, yCoord + dir.offsetY, zCoord + dir.offsetZ, dir);
 			
 			if(joules > 0) {
 
@@ -92,17 +93,6 @@ public class TileEntityCoreReceiver extends TileEntityMachineBase implements IEn
 		joules = buf.readLong();
 		tank.deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 
 	@Override
 	public long getPower() {

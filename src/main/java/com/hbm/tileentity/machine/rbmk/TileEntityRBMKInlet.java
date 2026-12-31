@@ -1,13 +1,14 @@
 package com.hbm.tileentity.machine.rbmk;
 
 import api.hbm.fluidmk2.IFluidStandardReceiverMK2;
+
 import com.hbm.blocks.machine.rbmk.RBMKBase;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTank;
-import com.hbm.lib.Library;
 import com.hbm.tileentity.IBufPacketReceiver;
 import com.hbm.tileentity.TileEntityLoadedBase;
-import com.hbm.util.fauxpointtwelve.DirPos;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
@@ -23,12 +24,16 @@ public class TileEntityRBMKInlet extends TileEntityLoadedBase implements IFluidS
 		water = new FluidTank(Fluids.WATER, 32000);
 	}
 	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
+	
 	@Override
 	public void updateEntity() {
 		
 		if(!worldObj.isRemote) {
-            
-            for(DirPos pos : getConPos()) trySubscribe(water.getTankType(), worldObj, pos);
+
+			this.setupFluidPorts(getPorts());
+			this.updatePortFIFO();
 			
 			if(RBMKDials.getReasimBoilers(worldObj)) for(int i = 2; i < 6; i++) {
 				ForgeDirection dir = ForgeDirection.getOrientation(i);
@@ -72,17 +77,6 @@ public class TileEntityRBMKInlet extends TileEntityLoadedBase implements IFluidS
 	public void deserialize(ByteBuf buf) {
 		this.water.deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 
 	@Override
 	public FluidTank[] getAllTanks() {
@@ -93,5 +87,4 @@ public class TileEntityRBMKInlet extends TileEntityLoadedBase implements IFluidS
 	public FluidTank[] getReceivingTanks() {
 		return new FluidTank[] {water};
 	}
-
 }

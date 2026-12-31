@@ -229,6 +229,8 @@ public class CrucibleRecipes extends GenericRecipes<CrucibleRecipe> {
 		}
 		
 		for(Entry<ComparableStack, List<MaterialStack>> entry : Mats.materialEntries.entrySet()) {
+			// Legacy Chicago Pile rods should not receive crucible smelting recipes.
+			if(entry.getKey().item == ModItems.pile_rod_plutonium || entry.getKey().item == ModItems.pile_rod_pu239) continue;
 			List<ItemStack> stacks = new ArrayList();
 			for(MaterialStack mat : entry.getValue()) {
 				stacks.add(ItemScraps.create(mat, true));

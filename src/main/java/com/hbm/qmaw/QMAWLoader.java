@@ -3,9 +3,12 @@ package com.hbm.qmaw;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map.Entry;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -27,6 +30,7 @@ import net.minecraft.client.resources.FolderResourcePack;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.client.resources.IResourcePack;
+import net.minecraft.client.resources.LanguageManager;
 import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraft.item.ItemStack;
 
@@ -38,6 +42,7 @@ public class QMAWLoader implements IResourceManagerReloadListener {
 	public static final JsonParser parser = new JsonParser();
 	public static HashMap<String, QuickManualAndWiki> qmaw = new HashMap();
 	public static HashMap<ComparableStack, QuickManualAndWiki> triggers = new HashMap();
+	public static List< QuickManualAndWiki> sortedPages = new ArrayList();
 
 	@Override
 	public void onResourceManagerReload(IResourceManager resMan) {
@@ -67,6 +72,12 @@ public class QMAWLoader implements IResourceManagerReloadListener {
 		qmaw.clear();
 		triggers.clear();
 		agonyEngine();
+
+		sortedPages.clear();
+		for(QuickManualAndWiki page : qmaw.values()) {
+			if(!page.noIndex) sortedPages.add(page);
+		}
+		sortedPages.sort(COMPARATOR);
 	}
 
 	/** "digital equivalent to holywater" yielded few results on google, if only i had the answer i would drown this entire class in it <br><br>
@@ -169,8 +180,8 @@ public class QMAWLoader implements IResourceManagerReloadListener {
 					//FileReader reader = new FileReader(file);
 					InputStreamReader reader = new InputStreamReader(Files.newInputStream(file.toPath()), StandardCharsets.UTF_8);
 					JsonObject obj = (JsonObject) parser.parse(reader);
-					registerJson(name, obj);
 					logFoundManual(name);
+					registerJson(name, obj);
 				} catch(Exception ex) {
 					MainRegistry.logger.info("[QMAW] Error reading manual " + name + ": " + ex);
 				}
@@ -186,8 +197,7 @@ public class QMAWLoader implements IResourceManagerReloadListener {
 		String name = json.get("name").getAsString();
 
 		if(QMAWLoader.qmaw.containsKey(name)) {
-			MainRegistry.logger.info("[QMAW] Skipping existing entry " + file);
-			return;
+			MainRegistry.logger.info("[QMAW] Overriding existing entry " + file);
 		}
 
 		QuickManualAndWiki qmaw = new QuickManualAndWiki(name);
@@ -217,9 +227,25 @@ public class QMAWLoader implements IResourceManagerReloadListener {
 				QMAWLoader.triggers.put(new ComparableStack(trigger).makeSingular(), qmaw);
 			}
 		}
+		
+		if(json.has("noindex") && json.get("noindex").getAsBoolean()) {
+			qmaw.noIndex();
+		}
 
 		if(!qmaw.contents.isEmpty()) {
 			QMAWLoader.qmaw.put(name, qmaw);
+		}
+	}
+	
+	public static final QMAWComparator COMPARATOR = new QMAWComparator();
+
+	/** little comparator for roughly sorting chunks by distance to the center */
+	public static class QMAWComparator implements Comparator<QuickManualAndWiki> {
+
+		@Override
+		public int compare(QuickManualAndWiki o1, QuickManualAndWiki o2) {
+			LanguageManager lang = Minecraft.getMinecraft().getLanguageManager();
+			return o1.getTitle(lang).compareTo(o2.getTitle(lang));
 		}
 	}
 }

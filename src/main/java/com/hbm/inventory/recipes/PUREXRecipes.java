@@ -13,12 +13,14 @@ import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.recipes.loader.GenericRecipes;
 import com.hbm.items.ModItems;
 import com.hbm.items.machine.ItemPWRFuel.EnumPWRFuel;
+import com.hbm.items.machine.ItemPileRodMK2.EnumPileRod;
 import com.hbm.items.machine.ItemWatzPellet.EnumWatzType;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
 public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
+
 	public static final PUREXRecipes INSTANCE = new PUREXRecipes();
 
 	@Override public int inputItemLimit() { return 3; }
@@ -34,11 +36,10 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 
 		long pilePower = 100;
 		long zirnoxPower = 1_000;
-		long platePower = 1_500;
 		long pwrPower = 2_500;
 		long watzPower = 10_000;
 		long vitrification = 1_000;
-		
+
 		this.register((PUREXRecipe) new PUREXRecipe("purex.uzh").setup(600, 1_000)
 				.inputItems(new ComparableStack(ModItems.billet_uranium_fuel),
 						new OreDictStack(ZR.billet(), 3))
@@ -59,28 +60,36 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 
 		//CP-1
 		String autoPile = "autoswitch.pile";
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pilepu").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
-				.inputItems(new ComparableStack(ModItems.pile_rod_plutonium))
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pilepu239").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
+				.inputItems(new ComparableStack(ModItems.pile_rod, 1, EnumPileRod.PU239))
+				.inputFluids(new FluidStack(Fluids.SULFURIC_ACID, 100))
+				.outputItems(new ItemStack(ModItems.billet_pu239, 2),
+						new ItemStack(ModItems.billet_uranium, 1))
+				.setIconToFirstIngredient());
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pilergp").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
+				.inputItems(new ComparableStack(ModItems.pile_rod, 1, EnumPileRod.RGP))
 				.inputFluids(new FluidStack(Fluids.SULFURIC_ACID, 100))
 				.outputItems(new ItemStack(ModItems.billet_pu_mix, 2),
-						new ItemStack(ModItems.billet_uranium, 1),
-						new ItemStack(ModItems.plate_iron, 2))
+						new ItemStack(ModItems.billet_nuclear_waste, 1))
 				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pilepu239").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
-				.inputItems(new ComparableStack(ModItems.pile_rod_pu239))
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pilethorium").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
+				.inputItems(new ComparableStack(ModItems.pile_rod, 1, EnumPileRod.THORIUM_FUEL))
 				.inputFluids(new FluidStack(Fluids.SULFURIC_ACID, 100))
-				.outputItems(new ItemStack(ModItems.billet_pu239, 1),
-						new ItemStack(ModItems.billet_pu_mix, 1),
-						new ItemStack(ModItems.billet_uranium, 1),
-						new ItemStack(ModItems.plate_iron, 2))
+				.outputItems(new ItemStack(ModItems.billet_thorium_fuel, 2),
+						new ItemStack(ModItems.billet_nuclear_waste, 1))
+				.setIconToFirstIngredient());
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pilewaste").setup(40, pilePower).setNameWrapper("purex.recycle").setGroup(autoPile, this)
+				.inputItems(new ComparableStack(ModItems.pile_rod, 1, EnumPileRod.WASTE))
+				.inputFluids(new FluidStack(Fluids.SULFURIC_ACID, 100))
+				.outputItems(new ItemStack(ModItems.billet_nuclear_waste, 2),
+						new ItemStack(ModItems.billet_polonium, 1))
 				.setIconToFirstIngredient());
 
 		// ZIRNOX
 		String autoZirnox = "autoswitch.zirnox";
 		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxnu").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_natural_uranium))
-				.inputFluids(new FluidStack(Fluids.KEROSENE, 500), new FluidStack(Fluids.NITRIC_ACID, 250))
+				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 1),
 						new ItemStack(ModItems.nugget_pu_mix, 2),
 						new ItemStack(ModItems.nugget_pu239, 1),
@@ -156,71 +165,6 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nugget_technetium, 1),
 						new ItemStack(ModItems.nugget_pu_mix, 1),
 						new ItemStack(ModItems.nuclear_waste_tiny, 1))
-				.setIconToFirstIngredient());
-
-		// Plate Fuel
-		String autoPlate = "autoswitch.plate";
-		this.register((PUREXRecipe) new PUREXRecipe("purex.platemox").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_mox))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.powder_sr90_tiny, 1),
-						new ItemStack(ModItems.nugget_pu_mix, 3),
-						new ItemStack(ModItems.powder_cs137_tiny, 1),
-						new ItemStack(ModItems.nuclear_waste_tiny, 4))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.platepu238be").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_pu238be))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_beryllium, 1),
-						new ItemStack(ModItems.nugget_pu238, 1),
-						new ItemStack(ModItems.powder_coal_tiny, 2),
-						new ItemStack(ModItems.nugget_lead, 2))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.platepu239").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_pu239))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_pu240, 2),
-						new ItemStack(ModItems.nugget_technetium, 1),
-						new ItemStack(ModItems.powder_cs137_tiny, 1),
-						new ItemStack(ModItems.nuclear_waste_tiny, 5))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.platera226be").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_ra226be))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_beryllium, 2),
-						new ItemStack(ModItems.nugget_polonium, 2),
-						new ItemStack(ModItems.powder_coal_tiny, 1),
-						new ItemStack(ModItems.nugget_lead, 1))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.platesa326").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_sa326))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_solinium, 1),
-						new ItemStack(ModItems.powder_neodymium_tiny, 1),
-						new ItemStack(ModItems.nugget_tantalium, 1),
-						new ItemStack(ModItems.nuclear_waste_tiny, 6))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.plateu233").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_u233))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_u235, 1),
-						new ItemStack(ModItems.powder_i131_tiny, 1),
-						new ItemStack(ModItems.powder_sr90_tiny, 1),
-						new ItemStack(ModItems.nuclear_waste_tiny, 6))
-				.setIconToFirstIngredient());
-
-		this.register((PUREXRecipe) new PUREXRecipe("purex.plateu235").setup(80, platePower).setNameWrapper("purex.recycle").setGroup(autoPlate, this)
-				.inputItems(new ComparableStack(ModItems.waste_plate_u235))
-				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
-				.outputItems(new ItemStack(ModItems.nugget_neptunium, 1),
-						new ItemStack(ModItems.nugget_pu238, 1),
-						new ItemStack(ModItems.nugget_technetium, 1),
-						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
 		// PWR

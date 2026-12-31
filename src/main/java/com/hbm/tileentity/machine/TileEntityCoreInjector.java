@@ -5,10 +5,10 @@ import com.hbm.inventory.container.ContainerCoreInjector;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTank;
 import com.hbm.inventory.gui.GUICoreInjector;
-import com.hbm.lib.Library;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.TileEntityMachineBase;
-import com.hbm.util.fauxpointtwelve.DirPos;
+import com.hbm.tileentity.TilePortShapes;
+import com.hbm.tileentity.TilePort.PortDef;
 
 import api.hbm.fluidmk2.IFluidStandardReceiverMK2;
 import cpw.mods.fml.common.Optional;
@@ -40,6 +40,9 @@ public class TileEntityCoreInjector extends TileEntityMachineBase implements IFl
 		tanks[0] = new FluidTank(Fluids.DEUTERIUM, 128000);
 		tanks[1] = new FluidTank(Fluids.TRITIUM, 128000);
 	}
+	
+	protected PortDef[] cachedPorts;
+	public PortDef[] getPorts() { if(cachedPorts == null) cachedPorts = TilePortShapes.around(xCoord, yCoord, zCoord); return cachedPorts; }
 
 	@Override
 	public String getName() {
@@ -50,11 +53,9 @@ public class TileEntityCoreInjector extends TileEntityMachineBase implements IFl
 	public void updateEntity() {
 		
 		if(!worldObj.isRemote) {
-            
-            for(DirPos pos : getConPos()) {
-                trySubscribe(tanks[0].getTankType(), worldObj, pos);
-                trySubscribe(tanks[1].getTankType(), worldObj, pos);
-            }
+			
+			this.setupFluidPorts(getPorts());
+			this.updatePortFIFO();
 
 			tanks[0].setType(0, 1, slots);
 			tanks[1].setType(2, 3, slots);
@@ -126,17 +127,6 @@ public class TileEntityCoreInjector extends TileEntityMachineBase implements IFl
 		tanks[0].deserialize(buf);
 		tanks[1].deserialize(buf);
 	}
-    
-    private DirPos[] getConPos() {
-        return new DirPos[] {
-                new DirPos(xCoord + 1, yCoord, zCoord, Library.POS_X),
-                new DirPos(xCoord - 1, yCoord, zCoord, Library.NEG_X),
-                new DirPos(xCoord, yCoord + 1, zCoord, Library.POS_Y),
-                new DirPos(xCoord, yCoord - 1, zCoord, Library.NEG_Y),
-                new DirPos(xCoord, yCoord, zCoord + 1, Library.POS_Z),
-                new DirPos(xCoord, yCoord, zCoord - 1, Library.NEG_Z)
-        };
-    }
 	
 	@Override
 	public AxisAlignedBB getRenderBoundingBox() {

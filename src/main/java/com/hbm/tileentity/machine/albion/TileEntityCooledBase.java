@@ -7,7 +7,6 @@ import com.hbm.inventory.fluid.trait.FT_Heatable;
 import com.hbm.inventory.fluid.trait.FT_Heatable.*;
 import com.hbm.tileentity.TileEntityMachineBase;
 import com.hbm.util.BobMathUtil;
-import com.hbm.util.fauxpointtwelve.DirPos;
 
 import api.hbm.energymk2.IEnergyReceiverMK2;
 import api.hbm.fluidmk2.IFluidStandardTransceiverMK2;
@@ -38,12 +37,6 @@ public abstract class TileEntityCooledBase extends TileEntityMachineBase impleme
 	public void updateEntity() {
 		
 		if(!worldObj.isRemote) {
-
-			for(DirPos pos : this.getConPos()) {
-				this.trySubscribe(worldObj, pos.getX(), pos.getY(), pos.getZ(), pos.getDir());
-				this.trySubscribe(coolantTanks[0].getTankType(), worldObj, pos.getX(), pos.getY(), pos.getZ(), pos.getDir());
-				this.tryProvide(coolantTanks[1], worldObj, pos.getX(), pos.getY(), pos.getZ(), pos.getDir());
-			}
 			
 			this.temperature += this.temp_passive_heating;
 			if(this.temperature > KELVIN + 20) this.temperature = KELVIN + 20;
@@ -75,7 +68,6 @@ public abstract class TileEntityCooledBase extends TileEntityMachineBase impleme
 	public boolean isCool() {
 		return this.temperature <= this.temperature_target;
 	}
-
     public boolean setCoolantRC(FluidType type) {
         FT_Heatable trait = type.getTrait(FT_Heatable.class);
         if(trait != null && trait.getEfficiency(HeatingType.PA) > 0) {
@@ -84,9 +76,6 @@ public abstract class TileEntityCooledBase extends TileEntityMachineBase impleme
         }
         return false;
     }
-
-	public abstract DirPos[] getConPos();
-
 	@Override
 	public void serialize(ByteBuf buf) {
 		super.serialize(buf);
