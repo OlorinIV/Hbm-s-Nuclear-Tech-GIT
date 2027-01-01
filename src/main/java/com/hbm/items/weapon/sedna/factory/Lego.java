@@ -226,9 +226,9 @@ public class Lego {
 		int projectiles = config.projectilesMin;
 		if(config.projectilesMax > config.projectilesMin) projectiles += entity.getRNG().nextInt(config.projectilesMax - config.projectilesMin + 1);
 		projectiles = (int) (projectiles * primary.getSplitProjectiles(stack));
+		float damage = calcDamage(ctx, stack, primary, calcWear, index);
 
 		for(int i = 0; i < projectiles; i++) {
-			float damage = calcDamage(ctx, stack, primary, calcWear, index);
 			float spread = calcSpread(ctx, stack, primary, config, calcWear, index, aim);
 
 			if(config.pType == ProjectileType.BULLET) {
@@ -249,7 +249,7 @@ public class Lego {
 
 		if(player != null) player.addStat(MainRegistry.statBullets, 1);
 		mag.useUpAmmo(stack, ctx.inventory, 1);
-		if(calcWear) ItemGunBaseNT.setWear(stack, index, Math.min(ItemGunBaseNT.getWear(stack, index) + config.wear, ctx.config.getDurability(stack)));
+		if(calcWear) ItemGunBaseNT.addWear(stack, ctx, config.wear);
 	}
 
 	public static float getStandardWearSpread(ItemStack stack, GunConfig config, int index) {

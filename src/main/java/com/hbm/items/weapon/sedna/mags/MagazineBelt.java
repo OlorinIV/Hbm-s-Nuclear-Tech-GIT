@@ -34,6 +34,7 @@ public class MagazineBelt implements IMagazine<BulletConfig> {
 		if(!IMagazine.shouldUseUpTrenchie(inventory)) return;
 		
 		BulletConfig first = this.getFirstConfig(stack, inventory);
+		if(IMagazine.rollAmmoSave(stack, inventory, first)) return;
 		
 		for(int i = 0; i < inventory.getSizeInventory(); i++) {
 			ItemStack slot = inventory.getStackInSlot(i);

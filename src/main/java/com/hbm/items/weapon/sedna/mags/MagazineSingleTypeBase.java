@@ -73,8 +73,10 @@ public abstract class MagazineSingleTypeBase implements IMagazine<BulletConfig> 
 	@Override
 	public void useUpAmmo(ItemStack stack, IInventory inventory, int amount) {
 		if(!IMagazine.shouldUseUpTrenchie(inventory) && getCapacity(stack) != 1) return;
+		BulletConfig ammo = this.getType(stack, inventory);
+		if(IMagazine.rollAmmoSave(stack, inventory, ammo)) return;
 		this.setAmount(stack, this.getAmount(stack, inventory) - amount);
-		IMagazine.handleAmmoBag(inventory, this.getType(stack, inventory), amount);
+		IMagazine.handleAmmoBag(inventory, ammo, amount);
 	}
 
 	/** Returns true if the player has the same ammo if partially loaded, or any valid ammo if not */

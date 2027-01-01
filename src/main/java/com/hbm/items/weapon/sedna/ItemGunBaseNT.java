@@ -32,6 +32,7 @@ import com.hbm.render.anim.AnimationEnums.GunAnimation;
 import com.hbm.render.util.RenderScreenOverlay;
 import com.hbm.sound.AudioWrapper;
 import com.hbm.util.BobMathUtil;
+import com.hbm.util.EnchantmentUtil;
 import com.hbm.util.EnumUtil;
 import com.hbm.util.i18n.I18nUtil;
 
@@ -39,6 +40,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -95,6 +97,7 @@ public class ItemGunBaseNT extends Item implements IKeybindReceiver, IItemHUD, I
 	public static final String KEY_AIMING = "aiming";
 	public static final String KEY_MODE = "mode_";
 	public static final String KEY_WEAR = "wear_";
+	public static final String KEY_AMMO_SAVE_CHANCE = "ammo_save";
 	public static final String KEY_TIMER = "timer_";
 	public static final String KEY_STATE = "state_";
 	public static final String KEY_PRIMARY = "mouse1_";
@@ -386,6 +389,49 @@ public class ItemGunBaseNT extends Item implements IKeybindReceiver, IItemHUD, I
 	// GUN AIMING //
 	public static float getWear(ItemStack stack, int index) { return getValueFloat(stack, KEY_WEAR + index); }
 	public static void setWear(ItemStack stack, int index, float value) { setValueFloat(stack, KEY_WEAR + index, value); }
+
+	/**
+	 * Adds wear with vanilla Unbreaking's chance: one roll per wear event, avoiding the
+	 * whole amount with a chance of level / (level + 1).
+	 */
+	public static void addWear(ItemStack stack, LambdaContext ctx, float amount) {
+		if(stack == null || ctx == null || amount <= 0F) return;
+		float durability = ctx.config.getDurability(stack);
+		float wear = getWear(stack, ctx.configIndex);
+		if(wear >= durability) {
+			if(wear > durability) setWear(stack, ctx.configIndex, durability);
+			return;
+		}
+		int unbreaking = EnchantmentUtil.getEnchantmentLevel(stack, Enchantment.unbreaking);
+		if(unbreaking > 0 && ctx.entity != null && ctx.entity.getRNG().nextInt(unbreaking + 1) > 0) return;
+		setWear(stack, ctx.configIndex, Math.min(wear + amount, durability));
+	}
+	// AMMO SAVE CHANCE //
+	public static float getAmmoSaveChance(ItemStack stack) { return getValueFloat(stack, KEY_AMMO_SAVE_CHANCE); }
+	private static void setAmmoSaveChance(ItemStack stack, float value) { setValueFloat(stack, KEY_AMMO_SAVE_CHANCE, MathHelper.clamp_float(value, 0F, 1F)); }
+
+	/** Applies the gun's own Power enchantment to its damage, adding 10% per level. */
+	public static float applyPowerDamage(ItemStack gunStack, float damage) {
+		if(gunStack == null) return damage;
+		int power = EnchantmentUtil.getEnchantmentLevel(gunStack, Enchantment.power);
+		return power > 0 ? damage * (1F + 0.1F * power) : damage;
+	}
+    
+	public static float updateAmmoSaveChance(ItemStack gunStack, BulletConfig loaded) {
+		if(gunStack == null || loaded == null || loaded.ammo == null) return 0F;
+		int infinity = EnchantmentUtil.getEnchantmentLevel(gunStack, Enchantment.infinity);
+		if(infinity <= 0) return 0F;
+		int gunLevel = WeaponLevelRegistry.getGunLevel(gunStack);
+		int ammoLevel = WeaponLevelRegistry.getAmmoLevel(loaded.ammo);
+
+		double consumeFactor = 1D - 0.2D * infinity + 0.1D * gunLevel + 0.1D * ammoLevel;
+		consumeFactor = MathHelper.clamp_double(consumeFactor, 0D, 1D);
+		float chance = (float) (1D - consumeFactor);
+		if(Float.compare(getAmmoSaveChance(gunStack), chance) != 0) {
+			setAmmoSaveChance(gunStack, chance);
+		}
+		return chance;
+	}
 	// LOCKON //
 	public static int getLockonTarget(ItemStack stack) { return getValueInt(stack, KEY_LOCKONTARGET); }
 	public static void setLockonTarget(ItemStack stack, int value) { setValueInt(stack, KEY_LOCKONTARGET, value); }

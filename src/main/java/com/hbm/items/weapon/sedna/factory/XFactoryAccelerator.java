@@ -189,11 +189,12 @@ public class XFactoryAccelerator {
 			double sideOffset = offset.zCoord;
 
 			float damage = Lego.getStandardWearDamage(stack, ctx.config, index) * unitsUsed * GUN_TAU_CANNON_CHARGE_DAMAGE.get();
+			damage = ItemGunBaseNT.applyPowerDamage(stack, damage);
 			float spread = Lego.calcSpread(ctx, stack, primary, config, true, index, false);
 			EntityBulletBeamBase mk4 = new EntityBulletBeamBase(entity, config, damage, spread, sideOffset, heightOffset, forwardOffset);
 			entity.worldObj.spawnEntityInWorld(mk4);
 
-			ItemGunBaseNT.setWear(stack, index, Math.min(ItemGunBaseNT.getWear(stack, index) + config.wear * unitsUsed, ctx.config.getDurability(stack)));
+			ItemGunBaseNT.addWear(stack, ctx, config.wear * unitsUsed);
 
 		} else {
 			ItemGunBaseNT.playAnimation(ctx.getPlayer(), stack, GunAnimation.CYCLE_DRY, ctx.configIndex);

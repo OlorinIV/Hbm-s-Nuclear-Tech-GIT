@@ -1,6 +1,7 @@
 package com.hbm.inventory.container;
 
 import com.hbm.inventory.SlotCraftingOutput;
+import com.hbm.inventory.recipes.anvil.AnvilEnchanting;
 import com.hbm.inventory.recipes.anvil.AnvilRecipes;
 import com.hbm.inventory.recipes.anvil.AnvilSmithingRecipe;
 
@@ -37,8 +38,15 @@ public class ContainerAnvil extends Container {
 				if(left == null || right == null) {
 					return;
 				}
+
+				if(AnvilEnchanting.isEnchantedBook(right)) {
+					ContainerAnvil.this.input.decrStackSize(0, 1);
+					ContainerAnvil.this.input.decrStackSize(1, 1);
+					ContainerAnvil.this.updateSmithing();
+					return;
+				}
 				
-				for(com.hbm.inventory.recipes.anvil.AnvilSmithingRecipe rec : AnvilRecipes.getSmithing()) {
+				for(AnvilSmithingRecipe rec : AnvilRecipes.getSmithing()) {
 					
 					int i = rec.matchesInt(left, right);
 					
@@ -136,36 +144,28 @@ public class ContainerAnvil extends Container {
 			super.onSlotChanged();
 			ContainerAnvil.this.updateSmithing();
 		}
-		
-		@Override
-		public void putStack(ItemStack stack) {
-			super.putStack(stack);
-		}
-		
-		public void onPickupFromSlot(EntityPlayer player, ItemStack stack) {
-			super.onPickupFromSlot(player, stack);
-			ContainerAnvil.this.updateSmithing();
-		}
 	}
 	
 	private void updateSmithing() {
 		
 		ItemStack left = this.input.getStackInSlot(0);
 		ItemStack right = this.input.getStackInSlot(1);
-		
-		if(left == null || right == null) {
-			this.output.setInventorySlotContents(0, null);
-			return;
-		}
-		
-		for(AnvilSmithingRecipe rec : AnvilRecipes.getSmithing()) {
-			
-			if(rec.matches(left, right) && rec.tier <= this.tier) {
-				this.output.setInventorySlotContents(0, rec.getOutput(left, right));
-				return;
+		ItemStack result = null;
+
+		if(left != null && right != null) {
+			// A book with no enchantments must not fall through to smithing recipes either.
+			if(AnvilEnchanting.isEnchantedBook(right)) {
+				result = AnvilEnchanting.getResult(left, right, this.tier);
+			} else {
+				for(AnvilSmithingRecipe rec : AnvilRecipes.getSmithing()) {
+					if(rec.tier <= this.tier && rec.matches(left, right)) {
+						result = rec.getOutput(left, right);
+						break;
+					}
+				}
 			}
 		}
 		
-		this.output.setInventorySlotContents(0, null);
+		this.output.setInventorySlotContents(0, result);
 	}
 }

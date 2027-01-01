@@ -80,7 +80,6 @@ public class ItemGunChemthrower extends ItemGunBaseNT implements IFillableItem {
 	public static BiConsumer<ItemStack, LambdaContext> LAMBDA_FIRE = (stack, ctx) -> {
 		EntityLivingBase entity = ctx.entity;
 		EntityPlayer player = ctx.getPlayer();
-		int index = ctx.configIndex;
 		ItemGunBaseNT.playAnimation(player, stack, GunAnimation.CYCLE, ctx.configIndex);
 
 		Receiver primary = ctx.config.getReceivers(stack)[0];
@@ -96,6 +95,6 @@ public class ItemGunChemthrower extends ItemGunBaseNT implements IFillableItem {
 		entity.worldObj.spawnEntityInWorld(chem);
 
 		mag.useUpAmmo(stack, ctx.inventory, CONSUMPTION);
-		ItemGunBaseNT.setWear(stack, index, Math.min(ItemGunBaseNT.getWear(stack, index) + 1F, ctx.config.getDurability(stack)));
+		ItemGunBaseNT.addWear(stack, ctx, 1F);
 	};
 }

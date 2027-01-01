@@ -1419,7 +1419,7 @@ public class Orchestras {
 
 				entity.attackEntityFrom(ModDamageSource.tauBlast, 1_000F);
 
-				ItemGunBaseNT.setWear(stack, ctx.configIndex, Math.min(ItemGunBaseNT.getWear(stack, ctx.configIndex) + 10_000F, ctx.config.getDurability(stack)));
+				ItemGunBaseNT.addWear(stack, ctx, 10_000F);
 
 				entity.worldObj.playSoundEffect(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, NTMSounds.GUN_TESLA_BLAST, 5.0F, 0.9F);
 				entity.worldObj.playSoundEffect(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ, NTMSounds.VANILLA_FIREWORKS_BANG, 5.0F, 0.5F);

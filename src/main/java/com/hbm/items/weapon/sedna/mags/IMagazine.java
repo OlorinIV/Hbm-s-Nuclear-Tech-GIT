@@ -3,6 +3,7 @@ package com.hbm.items.weapon.sedna.mags;
 import com.hbm.items.ModItems;
 import com.hbm.items.armor.ArmorTrenchmaster;
 import com.hbm.items.tool.ItemCasingBag;
+import com.hbm.items.weapon.sedna.ItemGunBaseNT;
 import com.hbm.items.weapon.sedna.BulletConfig;
 import com.hbm.particle.SpentCasing;
 
@@ -70,5 +71,13 @@ public interface IMagazine<T> {
 			if(trenchie || aos) return invPlayer.player.getRNG().nextInt(3) < 2;
 		}
 		return true;
+	}
+
+	/** Rolls the level/enchantment-based saving chance for the current shot. */
+	public static boolean rollAmmoSave(ItemStack gunStack, IInventory inventory, BulletConfig ammo) {
+		if(!(inventory instanceof InventoryPlayer) || ammo == null) return false;
+		if(gunStack == null || !(gunStack.getItem() instanceof ItemGunBaseNT)) return false;
+		float chance = ItemGunBaseNT.updateAmmoSaveChance(gunStack, ammo);
+		return chance > 0F && ((InventoryPlayer) inventory).player.getRNG().nextFloat() < chance;
 	}
 }

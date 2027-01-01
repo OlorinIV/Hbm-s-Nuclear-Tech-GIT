@@ -31,6 +31,7 @@ import com.hbm.inventory.recipes.anvil.AnvilRecipes;
 import com.hbm.inventory.recipes.loader.SerializableRecipe;
 import com.hbm.items.ItemEnums.EnumAchievementType;
 import com.hbm.items.ModItems;
+import com.hbm.items.weapon.sedna.WeaponLevelRegistry;
 import com.hbm.items.weapon.sedna.mods.XWeaponModManager;
 import com.hbm.lib.HbmWorld;
 import com.hbm.lib.RefStrings;
@@ -282,6 +283,7 @@ public class MainRegistry {
 		HazardRegistry.registerItems();
 		HazardRegistry.registerTrafos();
 		XWeaponModManager.init();
+		WeaponLevelRegistry.init();
 
 		OreDictManager oreMan = new OreDictManager();
 		MinecraftForge.EVENT_BUS.register(oreMan); //OreRegisterEvent

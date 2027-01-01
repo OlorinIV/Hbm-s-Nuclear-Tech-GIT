@@ -48,26 +48,26 @@ public class NEIConfig implements IConfigureNEI {
 			for(int i = 0; i < EnumSecretType.values().length; i++) API.hideItem(new ItemStack(ModItems.item_secret, 1, i));
 		}
 
-		for(int i = 0; i < EnumIngotMetal.values().length; i++) API.hideItem(new ItemStack(ModItems.ingot_metal, 1, i));
+		//for(int i = 0; i < EnumIngotMetal.values().length; i++) API.hideItem(new ItemStack(ModItems.ingot_metal, 1, i));
 
 		//Some things are even beyond my control...or are they?
-		API.hideItem(ItemBattery.getEmptyBattery(ModItems.memory));
-		API.hideItem(ItemBattery.getFullBattery(ModItems.memory));
+		//API.hideItem(ItemBattery.getEmptyBattery(ModItems.memory));
+		//API.hideItem(ItemBattery.getFullBattery(ModItems.memory));
 
 		API.hideItem(new ItemStack(ModBlocks.machine_electric_furnace_on));
 		API.hideItem(new ItemStack(ModBlocks.machine_difurnace_on));
 		API.hideItem(new ItemStack(ModBlocks.machine_rtg_furnace_on));
 		API.hideItem(new ItemStack(ModBlocks.reinforced_lamp_on));
 		//API.hideItem(new ItemStack(ModBlocks.statue_elb_f));
-		API.hideItem(new ItemStack(ModItems.euphemium_kit));
+		//API.hideItem(new ItemStack(ModItems.euphemium_kit));
 		//API.hideItem(new ItemStack(ModItems.bobmazon_hidden));
-		API.hideItem(new ItemStack(ModItems.book_lore)); //the broken nbt-less one shouldn't show up in normal play anyway
-		if(MainRegistry.polaroidID != 11) {
+		//API.hideItem(new ItemStack(ModItems.book_lore)); //the broken nbt-less one shouldn't show up in normal play anyway
+		/*if(MainRegistry.polaroidID != 11) {
 			API.hideItem(new ItemStack(ModItems.book_secret));
 			//API.hideItem(new ItemStack(ModItems.book_of_));
 			API.hideItem(new ItemStack(ModItems.burnt_bark));
 			//API.hideItem(new ItemStack(ModItems.ams_core_thingy));
-		}
+		}*/
 		API.hideItem(new ItemStack(ModBlocks.dummy_block_blast));
 		API.hideItem(new ItemStack(ModBlocks.dummy_port_compact_launcher));
 		API.hideItem(new ItemStack(ModBlocks.dummy_port_launch_table));
@@ -96,7 +96,7 @@ public class NEIConfig implements IConfigureNEI {
 
 		API.hideItem(new ItemStack(ModBlocks.brick_forgotten, 1, OreDictionary.WILDCARD_VALUE));
 		API.hideItem(new ItemStack(ModBlocks.brick_forgotten_lock, 1, OreDictionary.WILDCARD_VALUE));
-		API.hideItem(new ItemStack(ModItems.coal_eternal));
+		//API.hideItem(new ItemStack(ModItems.coal_eternal));
 
 		API.registerHighlightIdentifier(ModBlocks.plushie, new IHighlightHandler() {
 			@Override public ItemStack identifyHighlight(World world, EntityPlayer player, MovingObjectPosition mop) {

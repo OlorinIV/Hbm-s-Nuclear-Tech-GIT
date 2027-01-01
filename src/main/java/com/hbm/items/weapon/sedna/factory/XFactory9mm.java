@@ -165,7 +165,7 @@ public class XFactory9mm {
 			BulletConfig config = (BulletConfig) mag.getType(stack, ctx.inventory);
 			player.addStat(MainRegistry.statBullets, 1);
 			mag.useUpAmmo(stack, ctx.inventory, 1);
-			ItemGunBaseNT.setWear(stack, index, Math.min(ItemGunBaseNT.getWear(stack, index) + config.wear, ctx.config.getDurability(stack)));
+			ItemGunBaseNT.addWear(stack, ctx, config.wear);
 			player.worldObj.playSoundEffect(player.posX, player.posY, player.posZ, primary.getFireSound(stack), primary.getFireVolume(stack), primary.getFirePitch(stack));
 			ItemGunBaseNT.setState(stack, index, GunState.COOLDOWN);
 			ItemGunBaseNT.setTimer(stack, index, primary.getDelayAfterFire(stack));

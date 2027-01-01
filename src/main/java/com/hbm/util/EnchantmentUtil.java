@@ -3,6 +3,8 @@ package com.hbm.util;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 
 public class EnchantmentUtil {
 	
@@ -39,11 +41,12 @@ public class EnchantmentUtil {
 	}
 	
 	public static int getEnchantmentLevel(ItemStack stack, Enchantment enchantment) {
-		if(stack.getEnchantmentTagList() == null) return 0;
+		NBTTagList enchantments = stack.getEnchantmentTagList();
+		if(enchantments == null) return 0;
 		
-		for(int i = 0; i < stack.getEnchantmentTagList().tagCount(); i++) {
-			if(stack.getEnchantmentTagList().getCompoundTagAt(i).getShort("id") == enchantment.effectId)
-				return stack.getEnchantmentTagList().getCompoundTagAt(i).getShort("lvl");
+		for(int i = 0; i < enchantments.tagCount(); i++) {
+			NBTTagCompound entry = enchantments.getCompoundTagAt(i);
+			if(entry.getShort("id") == enchantment.effectId) return entry.getShort("lvl");
 		}
 		
 		return 0;
@@ -60,7 +63,7 @@ public class EnchantmentUtil {
 
 	/**
 	 * 
-	 * @param targetXp
+	 * @param xp
 	 * @return
 	 */
     public static int getLevelForExperience(int xp) {
