@@ -199,7 +199,7 @@ public class TileEntityMachineChemicalFactory extends TileEntityMachineBase impl
 
 		if(!worldObj.isRemote) {
 			upgradeManager.checkSlots(slots, 1, 3);
-			int overLevel = upgradeManager.getLevel(UpgradeType.OVERDRIVE);
+			int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 
 			
 			this.setupPowerPorts(getPowerPorts());
@@ -216,11 +216,11 @@ public class TileEntityMachineChemicalFactory extends TileEntityMachineBase impl
 			for(int i = 0; i < 4; i++) {
 				GenericRecipe recipe = chemplantModule[i].getRecipe();
 				if(recipe != null) {
-					nextMaxPower += recipe.power * 2_500;
+					nextMaxPower += recipe.power * 6_250;
 				}
 			}
-			this.maxPower = overLevel > 3 ? 10 * nextMaxPower : nextMaxPower;
-			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 10_000_000);
+			this.maxPower = over > 10 ? 10 * nextMaxPower : nextMaxPower;
+			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 25_000_000);
 			this.power = Library.chargeTEFromItems(slots, 0, power, maxPower);
 
 			inputTanks[0].loadTank(10, 13, slots);
@@ -237,12 +237,12 @@ public class TileEntityMachineChemicalFactory extends TileEntityMachineBase impl
 			int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
 
 			speed /= (4 - speedLevel) / 4D;
-			speed *= ItemMachineUpgrade.OverdriveSpeeds[overLevel];
+			speed *= over;
 
-			pow -= upgradeManager.getLevel(UpgradeType.POWER) * 0.25D;
+			pow *= (1D - upgradeManager.getLevel(UpgradeType.POWER) * 0.25D);
 			pow *= speedLevel + 1D;
-            pow *= ItemMachineUpgrade.OverdriveSpeeds[overLevel];
-            if(overLevel > 3) pow *= 10;
+            pow *= over;
+            if(over > 10) pow *= 10;
 			boolean markDirty = false;
 			for(int i = 0; i < 4; i++) {
 				this.chemplantModule[i].update(speed * 2D, pow * 2D, canCool(), slots[4 + i * 7]);

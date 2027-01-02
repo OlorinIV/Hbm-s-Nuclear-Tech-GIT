@@ -136,11 +136,11 @@ public class TileEntityMachineOreSlopper extends TileEntityMachineBase implement
 			int speed = upgradeManager.getLevel(UpgradeType.SPEED);
 			int efficiency = upgradeManager.getLevel(UpgradeType.EFFECT);
 
-			this.consumption = this.consumptionBase + (this.consumptionBase * speed) / 2 + (this.consumptionBase * efficiency);
+			this.consumption = (long) (this.consumptionBase * (1D + 0.5D * speed) * (1D + efficiency));
 
 			if(canSlop()) {
 				this.power -= this.consumption;
-				this.progress += 1F / (480 - speed * 120);
+				this.progress += 0.01001F / (4 - speed);
 				this.processing = true;
 				boolean markDirty = false;
 
@@ -157,7 +157,10 @@ public class TileEntityMachineOreSlopper extends TileEntityMachineBase implement
 					markDirty = true;
 				}
 
-				if(markDirty) this.markDirty();
+				if(markDirty) {
+					this.progress = 0F;
+					this.markDirty();
+				}
 
 				List<Entity> entities = worldObj.getEntitiesWithinAABB(Entity.class, AxisAlignedBB.getBoundingBox(xCoord - 0.5, yCoord + 1, zCoord - 0.5, xCoord + 1.5, yCoord + 3, zCoord + 1.5).offset(dir.offsetX, 0, dir.offsetZ));
 

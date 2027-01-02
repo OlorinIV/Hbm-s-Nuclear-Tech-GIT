@@ -13,6 +13,7 @@ import com.hbm.inventory.fluid.tank.FluidTank;
 import com.hbm.inventory.fluid.trait.FT_Flammable;
 import com.hbm.inventory.fluid.trait.FluidTrait.FluidReleaseType;
 import com.hbm.inventory.gui.GUIOilburner;
+import com.hbm.items.machine.ItemMachineUpgrade;
 import com.hbm.items.machine.ItemMachineUpgrade.UpgradeType;
 import com.hbm.tileentity.IFluidCopiable;
 import com.hbm.tileentity.IGUIProvider;
@@ -74,9 +75,10 @@ public class TileEntityHeaterOilburner extends TileEntityMachinePolluting implem
 
 			this.upgradeManager.checkSlots(slots, 3, 3);
 			int od = upgradeManager.getLevel(UpgradeType.OVERDRIVE);
+			int over = ItemMachineUpgrade.OverdriveSpeeds[od];
 			
-			this.maxBurnRate = 10 * (od + 1);
-			this.maxHeatEnergy = 500_000 * (od + 1);
+			this.maxBurnRate = 10 * over;
+			this.maxHeatEnergy = 500_000 * over;
 			
 			this.burnRate = Math.min(this.burnRate, this.maxBurnRate);
 			this.heatEnergy = Math.min(this.heatEnergy, this.maxHeatEnergy);

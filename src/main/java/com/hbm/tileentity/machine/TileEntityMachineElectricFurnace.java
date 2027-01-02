@@ -156,10 +156,8 @@ public class TileEntityMachineElectricFurnace extends TileEntityMachineBase impl
 			int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
 			int powerLevel = upgradeManager.getLevel(UpgradeType.POWER);
 
-			maxProgress -= speedLevel * 25;
-			consumption += speedLevel * 50;
-			maxProgress += powerLevel * 10;
-			consumption -= powerLevel * 15;
+			this.maxProgress = (int) (100D * (1D - 0.25D * speedLevel));
+			this.consumption = (int) (50D * (1D + speedLevel) * (1D - 0.30D * powerLevel));
 
 			if(!hasPower()) {
 				cooldown = 20;
@@ -245,7 +243,6 @@ public class TileEntityMachineElectricFurnace extends TileEntityMachineBase impl
 		}
 		if(type == UpgradeType.POWER) {
 			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(this.KEY_CONSUMPTION, "-" + (level * 30) + "%"));
-			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(this.KEY_DELAY, "+" + (level * 10) + "%"));
 		}
 	}
 

@@ -127,15 +127,16 @@ public class TileEntityMachinePyroOven extends TileEntityMachinePolluting implem
 			int speed = upgradeManager.getLevel(UpgradeType.SPEED);
 			int powerSaving = upgradeManager.getLevel(UpgradeType.POWER);
 			int overdrive = upgradeManager.getLevel(UpgradeType.OVERDRIVE);
+			int over = ItemMachineUpgrade.OverdriveSpeeds[overdrive];
 
 			this.isProgressing = false;
 			this.isVenting = false;
 
 			if(this.canProcess()) {
 				PyroOvenRecipe recipe = getMatchingRecipe();
-				this.progress += 1F / Math.max((recipe.duration - speed * (recipe.duration / 4)) / ItemMachineUpgrade.OverdriveSpeeds[overdrive], 1);
+				this.progress += 1F / Math.max((recipe.duration - speed * (recipe.duration / 4)) / over, 1);
 				this.isProgressing = true;
-				this.power -= this.getConsumption(speed + overdrive * 2, powerSaving);
+				this.power -= this.getConsumption(speed, powerSaving, over);
 
 				if(progress >= 1F) {
 					this.progress = 0F;
@@ -203,8 +204,8 @@ public class TileEntityMachinePyroOven extends TileEntityMachinePolluting implem
 		}
 	}
 
-	public static int getConsumption(int speed, int powerSaving) {
-		return (int) (consumption * Math.pow(speed + 1, 2)) / (powerSaving + 1);
+	public static int getConsumption(int speed, int powerSaving, int overdriveMultiplier) {
+		return (int) (consumption * Math.pow(speed + 1, 2) * overdriveMultiplier / (powerSaving + 1));
 	}
 
 	protected PyroOvenRecipe lastValidRecipe;
@@ -241,7 +242,8 @@ public class TileEntityMachinePyroOven extends TileEntityMachinePolluting implem
 	public boolean canProcess() {
 		int speed = upgradeManager.getLevel(UpgradeType.SPEED);
 		int powerSaving = upgradeManager.getLevel(UpgradeType.POWER);
-		if(power < this.getConsumption(speed, powerSaving)) return false; // not enough power
+		int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
+		if(power < this.getConsumption(speed, powerSaving, over)) return false; // not enough power
 
 		PyroOvenRecipe recipe = this.getMatchingRecipe();
 		if(recipe == null) return false; // no matching recipe
@@ -362,7 +364,7 @@ public class TileEntityMachinePyroOven extends TileEntityMachinePolluting implem
 
 	@Override
 	public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
-		return type == UpgradeType.SPEED || type == UpgradeType.POWER;
+		return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
 	}
 
 	@Override

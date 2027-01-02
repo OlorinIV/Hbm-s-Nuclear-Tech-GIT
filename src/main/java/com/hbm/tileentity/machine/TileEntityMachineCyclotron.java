@@ -218,13 +218,14 @@ public class TileEntityMachineCyclotron extends TileEntityMachineBase implements
 
 	public int getConsumption() {
 		int efficiency = upgradeManager.getLevel(UpgradeType.POWER);
-		return (consumption - 250_000 * efficiency) * getSpeed();
+		int red = upgradeManager.getLevel(UpgradeType.SPEED) + 1;
+		return (int) ((double) consumption * (1D - 0.25D * efficiency) * red);
 	}
 
 	public int getCoolantConsumption() {
 		int efficiency = upgradeManager.getLevel(UpgradeType.EFFECT);
 		//half a small tower's worth
-		return 500 / (efficiency + 1) * getSpeed();
+		return 250 / (efficiency + 1) * getSpeed();
 	}
 
 	public long getPowerScaled(long i) {

@@ -120,12 +120,8 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
 
 			this.consumption = this.consumptionBase;
 
-			this.processTime = this.processTimeBase - this.processTimeBase / 4 * speedLevel;
-			this.consumption *= (speedLevel / 2 + 1);
-			this.processTime *= (powerLevel / 2 + 1);
-			this.consumption /= (powerLevel + 1);
-			this.processTime /= overdrive;
-			this.consumption *= overdrive;
+			this.processTime = (int) (this.processTimeBase * (1D - 0.25D * speedLevel) / overdrive);
+			this.consumption = (int) (this.consumptionBase * (1D + 0.5D * speedLevel) / (powerLevel + 1) * overdrive);
 
 			if(slots[1] == null && slots[0] != null && slots[3] != null && this.savedParticles <= 0) {
 				ExposureChamberRecipe recipe = this.getRecipe(slots[0], slots[3]);
@@ -338,7 +334,6 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
 		}
 		if(type == UpgradeType.POWER) {
 			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(this.KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
-			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(this.KEY_DELAY, "+" + (level * 50) + "%"));
 		}
 		if(type == UpgradeType.OVERDRIVE) {
 			info.add((BobMathUtil.getBlink() ? EnumChatFormatting.RED : EnumChatFormatting.DARK_GRAY) + "YES");

@@ -150,12 +150,12 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase implemen
 
 				upgradeManager.checkSlots(this, slots, 1, 8);
 				int cycles = 1 + upgradeManager.getLevel(UpgradeType.OVERDRIVE);
-				int speed = 1 + upgradeManager.getLevel(UpgradeType.SPEED);
+				int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
+				int powerLevel = upgradeManager.getLevel(UpgradeType.POWER);
+				int speed = 1 + speedLevel;
 				int range = 1 + upgradeManager.getLevel(UpgradeType.EFFECT) * 2;
 				int fortune = upgradeManager.getLevel(UpgradeType.FORTUNE);
-				int consumption = this.consumption
-						- (this.consumption * upgradeManager.getLevel(UpgradeType.POWER) / 16)
-						+ (this.consumption * upgradeManager.getLevel(UpgradeType.SPEED) / 16);
+				int consumption = (int) (this.consumption * (1D + speedLevel / 16D) * (1D - powerLevel / 16D));
 
 				for(int i = 0; i < cycles; i++) {
 

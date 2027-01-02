@@ -177,10 +177,10 @@ public class TileEntityMachineSchrabidiumTransmutator extends TileEntityMachineB
 
             upgradeManager.checkSlots(slots, 2, 2);
             int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
-            int overLevel = upgradeManager.getLevel(UpgradeType.OVERDRIVE);
+            int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 
-            progress = baseProgress * (4 - speedLevel) / 4 / (overLevel * overLevel + 1);
-            consumption = baseConsumption * (speedLevel + 1) * (overLevel * overLevel + 1);
+            progress = baseProgress * (4 - speedLevel) / 4 / over;
+            consumption = baseConsumption * (speedLevel + 1) * over;
             /*
              *   speed: 1.33/2/4 for speed, 2/5/10 fpr overdrive
              *   consumption: 2/3/4 for speed and 2/5/10 for overdrive

@@ -102,13 +102,13 @@ public class TileEntityMachinePUREX extends TileEntityMachineBase implements IEn
 
 			double speed = 1D;
 			double pow = 1D;
-			int speedLevel = Math.min(upgradeManager.getLevel(UpgradeType.SPEED), 3);
+			int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
 			int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 
 			speed /= (4 - speedLevel) / 4D;
 			speed *= over;
 
-			pow -= Math.min(upgradeManager.getLevel(UpgradeType.POWER), 3) * 0.25D;
+			pow *= (1D - upgradeManager.getLevel(UpgradeType.POWER) * 0.25D);
 			pow *= speedLevel + 1D;
 			pow *= over;
 

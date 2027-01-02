@@ -44,7 +44,8 @@ public class TileEntityMachineCrystallizer extends TileEntityMachineBase impleme
 	public static final long maxPower = 1000000;
 	public static final int demand = 1000;
 	public short progress;
-	public short duration = 480;
+	private static final int DEFAULT_DURATION = 400;
+	public short duration = (short) DEFAULT_DURATION;
 	public boolean isOn;
 
 	public float angle;
@@ -87,9 +88,9 @@ public class TileEntityMachineCrystallizer extends TileEntityMachineBase impleme
             int effLevel = upgradeManager.getLevel(UpgradeType.EFFECT);
             int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
             
-            long powerReq = demand * (1 + speedLevel + 2L * effLevel);
+            long powerReq = (long) (demand * (1D + speedLevel) * (1D + 2D * effLevel));
             CrystallizerRecipe result = CrystallizerRecipes.getOutput(slots[0], tank.getTankType());
-            this.duration = (short) ((result != null ? result.duration : 480) * (4 - speedLevel) / 4);
+            this.duration = (short) ((result != null ? result.duration : DEFAULT_DURATION) * (4 - speedLevel) / 4);
             float freeChance = result == null || effLevel == 0 ? 0 : Math.min(effLevel * result.productivity, 1.01F);
 
 			for(int i = 0; i < over; i++) {
@@ -254,7 +255,7 @@ public class TileEntityMachineCrystallizer extends TileEntityMachineBase impleme
 
 	public short getDuration() {
 		CrystallizerRecipe result = CrystallizerRecipes.getOutput(slots[0], tank.getTankType());
-		int base = result != null ? result.duration : 480;
+		int base = result != null ? result.duration : DEFAULT_DURATION;
 		int speed = upgradeManager.getLevel(UpgradeType.SPEED);
 		if(speed > 0) {
 			return (short) (base * (4 - speed) / 4);

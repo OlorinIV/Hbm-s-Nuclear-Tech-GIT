@@ -121,7 +121,7 @@ public class TileEntityMachineChemicalPlant extends TileEntityMachineBase implem
 			speed /= (4 - speedLevel) / 4D;
 			speed *= over;
 
-			pow -= upgradeManager.getLevel(UpgradeType.POWER) * 0.25D;
+			pow *= (1D - upgradeManager.getLevel(UpgradeType.POWER) * 0.25D);
 			pow *= speedLevel + 1D;
 			pow *= over;
 

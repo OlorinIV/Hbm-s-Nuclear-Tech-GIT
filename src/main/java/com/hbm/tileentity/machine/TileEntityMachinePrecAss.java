@@ -101,22 +101,19 @@ public class TileEntityMachinePrecAss extends TileEntityMachineBase implements I
 			
 			GenericRecipe recipe = assemblerModule.getRecipe();
 			if(recipe != null) {
-				this.maxPower = recipe.power * 100;
+				this.maxPower = recipe.power * 1_000;
 			}
-			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 100_000);
+			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 1_000_000);
 			
 			this.power = Library.chargeTEFromItems(slots, 0, power, maxPower);
 			upgradeManager.checkSlots(slots, 2, 3);
 
-			double speed = 1D;
-			double pow = 1D;
+			int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
+			int powerLevel = upgradeManager.getLevel(UpgradeType.POWER);
+			int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 
-			speed += Math.min(upgradeManager.getLevel(UpgradeType.SPEED), 3) / 3D;
-			speed += Math.min(upgradeManager.getLevel(UpgradeType.OVERDRIVE), 3);
-
-			pow -= Math.min(upgradeManager.getLevel(UpgradeType.POWER), 3) * 0.25D;
-			pow += Math.min(upgradeManager.getLevel(UpgradeType.SPEED), 3) * 1D;
-			pow += Math.min(upgradeManager.getLevel(UpgradeType.OVERDRIVE), 3) * 10D / 3D;
+			double speed = (1D + speedLevel / 3D) * over;
+			double pow = (1D - powerLevel * 0.25D) * (1D + speedLevel) * over;
 			
 			this.assemblerModule.update(speed, pow, true, slots[1]);
 			this.didProcess = this.assemblerModule.didProcess;
@@ -366,7 +363,7 @@ public class TileEntityMachinePrecAss extends TileEntityMachineBase implements I
 		info.add(IUpgradeInfoProvider.getStandardLabel(ModBlocks.machine_precass));
 		if(type == UpgradeType.SPEED) {
 			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
-			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
 		}
 		if(type == UpgradeType.POWER) {
 			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));

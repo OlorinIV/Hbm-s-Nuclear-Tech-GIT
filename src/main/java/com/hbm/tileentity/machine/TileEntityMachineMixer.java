@@ -37,7 +37,7 @@ import net.minecraft.world.World;
 public class TileEntityMachineMixer extends TileEntityMachineBase implements IControlReceiver, IGUIProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IUpgradeInfoProvider, IFluidCopiable {
 
 	public long power;
-	public static final long maxPower = 10_000;
+	public static final long maxPower = 50_000;
 	public int progress;
 	public int processTime;
 	public int recipeIndex;
@@ -84,11 +84,7 @@ public class TileEntityMachineMixer extends TileEntityMachineBase implements ICo
 			int powerLevel = upgradeManager.getLevel(UpgradeType.POWER);
             int over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 
-			this.consumption = 50;
-
-			this.consumption += speedLevel * 150;
-			this.consumption -= this.consumption * powerLevel / 4;
-			this.consumption *= over;
+			this.consumption = (int) (50D * (1D + 3D * speedLevel) * (1D - 0.25D * powerLevel) * over);
 
 			this.wasOn = this.canProcess();
 
@@ -96,10 +92,7 @@ public class TileEntityMachineMixer extends TileEntityMachineBase implements ICo
 				this.progress++;
 				this.power -= this.getConsumption();
 
-				this.processTime -= this.processTime * speedLevel / 4;
-				this.processTime /= over;
-
-				if(processTime <= 0) this.processTime = 1;
+				this.processTime = Math.max((int) (this.processTime * (1D - 0.25D * speedLevel) / over), 1);
 
 				if(this.progress >= this.processTime) {
 					this.process();
@@ -357,7 +350,7 @@ public class TileEntityMachineMixer extends TileEntityMachineBase implements ICo
 		HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
 		upgrades.put(UpgradeType.SPEED, 3);
 		upgrades.put(UpgradeType.POWER, 3);
-		upgrades.put(UpgradeType.OVERDRIVE, 6);
+		upgrades.put(UpgradeType.OVERDRIVE, 3);
 		return upgrades;
 	}
 

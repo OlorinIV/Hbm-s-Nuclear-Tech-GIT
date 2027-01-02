@@ -98,9 +98,9 @@ public class TileEntityMachineAssemblyMachine extends TileEntityMachineBase impl
 			
 			GenericRecipe recipe = assemblerModule.getRecipe();
 			if(recipe != null) {
-				this.maxPower = recipe.power * 100;
+				this.maxPower = recipe.power * 1_000;
 			}
-			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 100_000);
+			this.maxPower = BobMathUtil.max(this.power, this.maxPower, 1_000_000);
 
 			this.power = Library.chargeTEFromItems(slots, 0, power, maxPower);
 			upgradeManager.checkSlots(slots, 2, 3);
@@ -114,7 +114,7 @@ public class TileEntityMachineAssemblyMachine extends TileEntityMachineBase impl
 			speed /= (4 - speedLevel) / 4D;
 			speed *= over;
 
-			pow -= upgradeManager.getLevel(UpgradeType.POWER) * 0.25D;
+			pow *= (1D - upgradeManager.getLevel(UpgradeType.POWER) * 0.25D);
 			pow *= speedLevel + 1D;
 			pow *= over;
 

@@ -178,7 +178,7 @@ public class ElectrolyserMetalRecipes extends SerializableRecipe {
 		return new ElectrolysisMetalRecipe(
 				moltenProducts.get(0),
 				moltenProducts.size() > 1 ? moltenProducts.get(1) : null,
-				400,
+				20,
 				solidProducts.toArray(new ItemStack[0]));
 	}
 

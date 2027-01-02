@@ -89,7 +89,7 @@ public abstract class TileEntityOilDrillBase extends TileEntityMachineBase imple
 
 	public int speedLevel;
 	public int energyLevel;
-	public int overLevel;
+	public int over;
 
 	@Override
 	public void updateEntity() {
@@ -105,7 +105,7 @@ public abstract class TileEntityOilDrillBase extends TileEntityMachineBase imple
 			upgradeManager.checkSlots(slots, 5, 7);
 			this.speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
 			this.energyLevel = upgradeManager.getLevel(UpgradeType.POWER);
-			this.overLevel = upgradeManager.getLevel(UpgradeType.OVERDRIVE) + 1;
+			this.over = ItemMachineUpgrade.OverdriveSpeeds[upgradeManager.getLevel(UpgradeType.OVERDRIVE)];
 			int abLevel = upgradeManager.getLevel(UpgradeType.AFTERBURN);
 
 			int toBurn = Math.min(tanks[1].getFill(), abLevel * 10);
@@ -184,12 +184,12 @@ public abstract class TileEntityOilDrillBase extends TileEntityMachineBase imple
 
 	public int getPowerReqEff() {
 		int req = this.getPowerReq();
-		return (req + (req / 4 * this.speedLevel) - (req / 4 * this.energyLevel)) * this.overLevel;
+		return (int) (req * (1D + 0.25D * this.speedLevel) * (1D - 0.25D * this.energyLevel) * this.over);
 	}
 
 	public int getDelayEff() {
 		int delay = getDelay();
-		return Math.max((delay - (delay / 4 * this.speedLevel) + (delay / 10 * this.energyLevel)) / this.overLevel, 1);
+		return Math.max((int) (delay * (1D - 0.25D * this.speedLevel) / this.over), 1);
 	}
 
 	public abstract int getPowerReq();

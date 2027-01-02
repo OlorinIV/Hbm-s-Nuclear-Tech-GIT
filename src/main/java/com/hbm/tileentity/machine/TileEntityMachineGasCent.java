@@ -16,6 +16,7 @@ import com.hbm.inventory.recipes.GasCentrifugeRecipes;
 import com.hbm.inventory.recipes.GasCentrifugeRecipes.PseudoFluidType;
 import com.hbm.items.ModItems;
 import com.hbm.items.machine.IItemFluidIdentifier;
+import com.hbm.items.machine.ItemMachineUpgrade;
 import com.hbm.items.machine.ItemMachineUpgrade.UpgradeType;
 import com.hbm.lib.Library;
 import com.hbm.main.MainRegistry;
@@ -54,10 +55,10 @@ public class TileEntityMachineGasCent extends TileEntityMachineBase implements I
 
 	public long power;
 	public int progress;
-	public int progressNeeded = 160;
+	public int progressNeeded = 200;
 	public boolean isProgressing;
 	public static final int maxPower = 100000;
-	public static final int processingTime = 160;
+	public static final int processingTime = 200;
 
 	public FluidTank tank;
 	public PseudoFluidTank inputTank;
@@ -210,14 +211,16 @@ public class TileEntityMachineGasCent extends TileEntityMachineBase implements I
 			int speedLevel = upgradeManager.getLevel(UpgradeType.SPEED);
 			int over = getOverdrive();
 
-			this.progressNeeded = processingTime * (4 - speedLevel) / 4;
-			int overSpeed = (int)Math.pow(2, over);
-			int consumption = 200 * overSpeed * (speedLevel + 1);
+			int redSpeed = ItemMachineUpgrade.OverdriveSpeeds[speedLevel];
+			int overSpeed = ItemMachineUpgrade.OverdriveSpeeds[over];
+			int speed = redSpeed * overSpeed;
+			this.progressNeeded = processingTime;
+			int consumption = 200 * speed;
 
 			if(canEnrich()) {
 
 				isProgressing = true;
-				this.progress += overSpeed;
+				this.progress += speed;
 				this.power -= consumption;
 
 				if(this.power < 0) {
@@ -542,8 +545,9 @@ public class TileEntityMachineGasCent extends TileEntityMachineBase implements I
 	public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
 		info.add(IUpgradeInfoProvider.getStandardLabel(ModBlocks.machine_gascent));
 		if(type == UpgradeType.SPEED) {
-			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(this.KEY_DELAY, "-" + (level * 25) + "%"));
-			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(this.KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+			int speed = ItemMachineUpgrade.OverdriveSpeeds[level];
+			info.add(EnumChatFormatting.GREEN + I18nUtil.resolveKey(this.KEY_DELAY, "-" + (100 - 100 / speed) + "%"));
+			info.add(EnumChatFormatting.RED + I18nUtil.resolveKey(this.KEY_CONSUMPTION, "+" + ((speed - 1) * 100) + "%"));
 		}
 		if(type == UpgradeType.OVERDRIVE) {
 			info.add((BobMathUtil.getBlink() ? EnumChatFormatting.RED : EnumChatFormatting.DARK_GRAY) + "YES");

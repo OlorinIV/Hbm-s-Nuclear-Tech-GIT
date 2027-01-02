@@ -87,7 +87,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 
 		// ZIRNOX
 		String autoZirnox = "autoswitch.zirnox";
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxnu").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxnu").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_natural_uranium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 1),
@@ -96,7 +96,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 2))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmeu").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmeu").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_uranium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu_mix, 1),
@@ -105,7 +105,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 2))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxthmeu").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxthmeu").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_thorium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 1),
@@ -114,7 +114,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 2))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmox").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmox").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_mox))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu_mix, 1),
@@ -123,7 +123,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmep").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxmep").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_plutonium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu_mix, 2),
@@ -131,7 +131,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxheu233").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxheu233").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_u233))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u235, 1),
@@ -140,7 +140,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxheu235").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxheu235").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_u235))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu238, 1),
@@ -149,7 +149,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxles").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxles").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_schrabidium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_beryllium, 2),
@@ -158,7 +158,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 2))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxzfbmox").setup(80, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.zirnoxzfbmox").setup(100, zirnoxPower).setNameWrapper("purex.recycle").setGroup(autoZirnox, this)
 				.inputItems(new ComparableStack(ModItems.waste_zfb_mox))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_zirconium, 3),
@@ -169,7 +169,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 
 		// PWR
 		String autoPWR = "autoswitch.pwr";
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmeu").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmeu").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEU))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 3),
@@ -178,7 +178,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrheu233").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrheu233").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEU233))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u235, 3),
@@ -187,7 +187,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 5))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrheu235").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrheu235").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEU235))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_neptunium, 3),
@@ -196,7 +196,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 5))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmen").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmen").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEN))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 3),
@@ -205,7 +205,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhen237").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhen237").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEN237))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu238, 2),
@@ -214,7 +214,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 5))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmox").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmox").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MOX))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_u238, 3),
@@ -223,7 +223,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmep").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmep").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEP))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_lead, 2),
@@ -232,7 +232,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 3))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhep239").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhep239").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEP239))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu_mix, 2),
@@ -241,7 +241,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 5))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhep241").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhep241").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEP241))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_lead, 3),
@@ -250,7 +250,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmea").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrmea").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEA))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_lead, 3),
@@ -259,7 +259,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhea242").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhea242").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HEA242))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_lead, 3),
@@ -268,7 +268,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhes326").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhes326").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HES326))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_solinium, 3),
@@ -277,7 +277,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhes327").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrhes327").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.HES327))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_australium, 4),
@@ -286,7 +286,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 6))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrbfbam").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrbfbam").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.BFB_AM_MIX))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_am_mix, 9),
@@ -295,7 +295,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 						new ItemStack(ModItems.nuclear_waste_tiny, 1))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrbfbpu241").setup(80, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.pwrbfpu241").setup(100, pwrPower).setNameWrapper("purex.recycle").setGroup(autoPWR, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.BFB_PU241))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu241, 9),
@@ -360,7 +360,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 				.outputFluids(new FluidStack(Fluids.WATZ, 1_000))
 				.setIconToFirstIngredient());
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.watzmeu").setup(60, watzPower).setNameWrapper("purex.recycle").setGroup(autoWatz, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.watzmeu").setup(40, watzPower).setNameWrapper("purex.recycle").setGroup(autoWatz, this)
 				.inputItems(new ComparableStack(ModItems.watz_pellet_depleted, 1, EnumWatzType.MEU))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 250))
 				.outputItems(new ItemStack(ModItems.nugget_pu239, 12),
@@ -431,7 +431,7 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 		}
 
 		//ICF
-		this.register((PUREXRecipe) new PUREXRecipe("purex.icf").setup(240, 10_000).setNameWrapper("purex.recycle")
+		this.register((PUREXRecipe) new PUREXRecipe("purex.icf").setup(200, 10_000).setNameWrapper("purex.recycle")
 				.inputItems(new ComparableStack(ModItems.icf_pellet_depleted))
 				.outputItems(new ItemStack(ModItems.icf_pellet_empty, 1),
 						new ItemStack(ModItems.pellet_charged, 1),
@@ -440,22 +440,22 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 				.setIconToFirstIngredient());
 
 		/// Vitrification
-		this.register((PUREXRecipe) new PUREXRecipe("purex.vitliquid").setup(80, vitrification)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.vitliquid").setup(100, vitrification)
 				.inputItems(new ComparableStack(ModBlocks.sand_mix, 1, EnumSandType.LEAD))
 				.inputFluids(new FluidStack(Fluids.WASTEFLUID, 1_000))
 				.outputItems(new ItemStack(ModItems.nuclear_waste_vitrified)));
 		
-		this.register((PUREXRecipe) new PUREXRecipe("purex.vitgaseous").setup(80, vitrification)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.vitgaseous").setup(100, vitrification)
 				.inputItems(new ComparableStack(ModBlocks.sand_mix, 1, EnumSandType.LEAD))
 				.inputFluids(new FluidStack(Fluids.WASTEGAS, 1_000))
 				.outputItems(new ItemStack(ModItems.nuclear_waste_vitrified)));
 
-		this.register((PUREXRecipe) new PUREXRecipe("purex.vitsolid").setup(80, vitrification)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.vitsolid").setup(100, vitrification)
 				.inputItems(new ComparableStack(ModBlocks.sand_mix, 1, EnumSandType.LEAD), new ComparableStack(ModItems.nuclear_waste, 4))
 				.outputItems(new ItemStack(ModItems.nuclear_waste_vitrified, 4)));
 
 		// Schrabidium
-		this.register((PUREXRecipe) new PUREXRecipe("purex.schraranium").setup(160, 1_000).setNameWrapper("purex.schrab")
+		this.register((PUREXRecipe) new PUREXRecipe("purex.schraranium").setup(200, 1_000).setNameWrapper("purex.schrab")
 				.inputItems(new ComparableStack(ModItems.ingot_schraranium))
 				.inputFluids(new FluidStack(Fluids.NITRIC_ACID, 1_000))
 				.outputItems(new ItemStack(ModItems.nugget_schrabidium, 3),
@@ -464,21 +464,21 @@ public class PUREXRecipes extends GenericRecipes<PUREXRecipe> {
 				.setIconToFirstIngredient());
 
 		String autoSchrab = "autoswitch.schrab";
-		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabzirnox").setup(160, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabzirnox").setup(200, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
 				.inputItems(new ComparableStack(ModItems.waste_plutonium))
 				.inputFluids(new FluidStack(Fluids.SOLVENT, 4_000), new FluidStack(Fluids.SCHRABIDIC, 250))
 				.outputItems(new ItemStack(ModItems.powder_schrabidium, 1),
 						new ItemStack(ModItems.nugget_technetium, 3),
 						new ItemStack(ModItems.nuclear_waste_tiny, 4))
 				.setIconToFirstIngredient());
-		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabpwr").setup(160, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabpwr").setup(200, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEP))
 				.inputFluids(new FluidStack(Fluids.SOLVENT, 4_000), new FluidStack(Fluids.SCHRABIDIC, 250))
 				.outputItems(new ItemStack(ModItems.powder_schrabidium, 1),
 						new ItemStack(ModItems.nugget_technetium, 3),
 						new ItemStack(ModItems.nuclear_waste_tiny, 4))
 				.setIconToFirstIngredient());
-		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabmen").setup(160, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
+		this.register((PUREXRecipe) new PUREXRecipe("purex.schrabmen").setup(200, 50_000).setNameWrapper("purex.schrab").setGroup(autoSchrab, this)
 				.inputItems(new ComparableStack(ModItems.pwr_fuel_depleted, 1, EnumPWRFuel.MEN))
 				.inputFluids(new FluidStack(Fluids.SOLVENT, 4_000), new FluidStack(Fluids.SCHRABIDIC, 250))
 				.outputItems(new ItemStack(ModItems.powder_schrabidium, 1),
